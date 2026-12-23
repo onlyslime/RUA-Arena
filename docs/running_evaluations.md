@@ -172,7 +172,7 @@ Before reporting numbers or submitting to the leaderboard, confirm all four inva
 
 ---
 
-## 6. Balanced 6-Domain Ablation Panel (Figure 6 / Table D.1)
+## 6. Balanced 6-Domain Ablation Panel
 
 To iterate rapidly on protocol or hyperparameter ablations before committing to a full 30-task sweep, RUA-Arena defines a **balanced 6-domain panel** (3 single-arm + 3 bimanual = 42 episodes/condition; Kendall $\tau_b = 0.81$ vs. the full 30-task Astra ranking):
 

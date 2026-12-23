@@ -85,7 +85,7 @@ Subclass `BaseHarness` and run `rua-arena eval-custom --adapter <file.py:Class>`
 
 View live rankings on the [RUA-Arena Leaderboard](https://xwzhang221.github.io/RUA-Arena/#leaderboard).
 
-**Main Benchmark (4,410 Episodes).** All seven harnesses (`EmbodiedEvo`, `RPent`, `ENPIRE`, `RoboRSI`, `ASPIRE`, `SEEK`, and `Zero-Shot`) are evaluated across 30 task families (210 canonical episodes per harness) on three pinned foundation models (`GPT-6.3 Astra`, `Gemini 4 Neon`, `GPT-6-Luna`) at matched `medium` reasoning effort, alongside 546 audited protocol ablation episodes (Figure 6 / Table D.1). Run `rua-arena reproduce-tables --table all` to reproduce every paper table offline from `results/`.
+**Main Benchmark (4,410 Episodes).** All seven harnesses (`EmbodiedEvo`, `RPent`, `ENPIRE`, `RoboRSI`, `ASPIRE`, `SEEK`, and `Zero-Shot`) are evaluated across 30 task families (210 canonical episodes per harness) on three pinned foundation models (`GPT-6.3 Astra`, `Gemini 4 Neon`, `GPT-6-Luna`) at matched `medium` reasoning effort, alongside 546 audited protocol ablation episodes. Run `rua-arena reproduce-tables --table all` to reproduce all benchmark summary tables offline from `results/`.
 
 **Submission & Verification.** Submissions are open for new foundation models (Track A), new RSI harnesses (Track B), and custom model+harness systems (Track C). Validate any run locally with `rua-arena validate-submission <run_dir>` before opening a PR and leaderboard issue; see [RUA-Arena Submission](https://xwzhang221.github.io/RUA-Arena/doc/#usage/submission).
 

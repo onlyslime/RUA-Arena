@@ -26,7 +26,7 @@ Because Robot-Use Agent (RUA) harnesses execute arbitrary Python code during bot
 ### Layer 4: SHA-256 Read-Only Artifact Freezing
 - Before Stage 2 starts, every file inside the harness's learned artifact directory (`skills/`, `lessons/`, policy scripts, memory JSONs) is hashed with SHA-256 and mounted read-only (`chmod a-w`).
 - After every Stage 2 episode, the host recomputes the complete directory tree SHA-256 and fails closed on any unexpected modification, creation, or deletion.
-- As demonstrated in our controlled ablations (Figure 6 / Table D.1), disabling this freeze allows test-time writes that artificially inflate OOD SR by **+16.7 percentage points** (`61.1% -> 77.8%`).
+- As demonstrated in our controlled protocol ablations, disabling this freeze allows test-time writes that artificially inflate OOD SR by **+16.7 percentage points** (`61.1% -> 77.8%`).
 
 ### Layer 5: Trajectory-Level Physical Validity Auditing (`ProcessMonitor`)
 - [`rua_arena/sim/process_monitor.py`](../rua_arena/sim/process_monitor.py) runs continuously inside the physics loop on every simulation step to catch physically invalid completions that pass final-state checks alone (gripper trapped inside cabinets or wedged on movable doors/drawers, excessive fixture drift or yaw spin, unlatched lid clipping, crushed items, or off-table drops).

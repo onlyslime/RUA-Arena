@@ -893,7 +893,7 @@ python rua_arena/harness/external_adapters/run_rpent_roborsigen.py \\
 <pre><code># Aggregate untimed + time-aware metrics across runs
 rua-arena score ./eval_outputs/my_run</code></pre>
 
-<h2>5. Balanced 6-domain ablation panel (Figure 6 / Table D.1)</h2>
+<h2>5. Balanced 6-domain ablation panel</h2>
 <p>For fast iteration before running all 30 tasks, evaluate the 6-task balanced panel (3 single-arm + 3 bimanual = 42 episodes/condition; Kendall tau-b = 0.81 vs. full 30-task Astra ranking): <code>H03_unfold_basket</code>, <code>H22_cutlery_align</code>, <code>H26_trash_bin_dispose</code>, <code>D2_notebook_from_stack</code>, <code>D25_bimanual_tray_carry</code>, <code>D33_bimanual_sweep_dustpan</code>.</p>
 `
     },
