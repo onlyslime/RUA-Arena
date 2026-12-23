@@ -557,11 +557,11 @@
 <div class="table-scroll">
   <table class="doc-table spec-table">
     <tbody>
-      <tr><td>OS</td><td>Ubuntu 22.04 LTS (recommended for Linux <code>setpriv</code> isolation); macOS supported for offline analysis and Seatbelt tests</td></tr>
-      <tr><td>PYTHON</td><td>Python 3.10+ (3.11 recommended)</td></tr>
-      <tr><td>GPU VRAM</td><td>24 GB+ RTX GPU per Isaac Sim worker; 48 GB+ (RTX 5000 Ada / L40S / A6000) recommended for multi-lane parallel sweeps</td></tr>
-      <tr><td>NVIDIA DRIVER</td><td>535+ with CUDA 12.1+</td></tr>
-      <tr><td>SIMULATOR</td><td>NVIDIA Isaac Sim 4.2+ / 4.5+ (<code>OMNI_KIT_ACCEPT_EULA=YES</code>)</td></tr>
+      <tr><td>OS</td><td>Ubuntu 22.04 / 24.04 LTS (verified on Ubuntu 24.04.4 LTS for Linux <code>setpriv</code> isolation); macOS supported for offline analysis and Seatbelt tests</td></tr>
+      <tr><td>PYTHON</td><td>Python 3.11 (verified on <code>3.11.15</code>); 3.10+ supported for offline analysis</td></tr>
+      <tr><td>GPU VRAM</td><td>24 GB+ RTX GPU per Isaac Sim worker; verified on <strong>NVIDIA RTX PRO 5000 72GB Blackwell</strong> (48 GB+ recommended for multi-lane sweeps)</td></tr>
+      <tr><td>NVIDIA DRIVER</td><td>580+ (verified on <code>580.126.09</code>) with CUDA 12.8 (<code>torch==2.7.0+cu128</code>)</td></tr>
+      <tr><td>SIMULATOR</td><td><strong>NVIDIA Isaac Sim <code>5.1.0.0</code></strong> + <strong>Isaac Lab <code>0.54.3</code></strong> (<code>OMNI_KIT_ACCEPT_EULA=YES</code>; native RTX Blackwell support)</td></tr>
       <tr><td>SYSTEM TOOLS</td><td><code>git</code>, <code>bash</code>, <code>ffmpeg</code>, <code>util-linux</code> (<code>setpriv</code> on Linux)</td></tr>
     </tbody>
   </table>
@@ -585,17 +585,19 @@ rua-arena info</code></pre>
 
 <pre><code>\${RUA_ASSETS_ROOT}/
 ├── e0/
-│   └── all.tsv                       # Canonical asset registry (name -&gt; relative USD path)
+│   └── all.tsv                       # Canonical asset registry (id -&gt; relative USD path)
 └── assets/
-    ├── robots/
-    │   ├── franka/panda.urdf         # Single-arm source embodiment
-    │   ├── ur5e/ur5e_lula.urdf       # Single-arm target embodiment (+ Robotiq 2F-85)
-    │   ├── x5/                       # Bimanual source embodiment (Dual ARX X5)
-    │   └── yam/yam.urdf              # Bimanual target embodiment (Dual I2RT YAM)
+    ├── robots/                       # Franka, UR5e (+ Robotiq), Dual ARX X5, Dual I2RT YAM
+    ├── Robotiq/                      # Robotiq 2F-85 gripper meshes
+    ├── artvip/                       # ArtVIP scenes and articulated objects (artvip__*)
     ├── robodojo/                     # Indoor rooms and rigid manipulation assets
+    ├── robowild/                     # RoboWild tabletop objects (rw__*)
+    ├── simready/                     # SimReady tabletop props
+    ├── allsides/                     # Rigid household objects
     ├── neoworld10k/                  # Articulated household containers
     ├── realmobility_gtask/           # Articulated rule-shift assets
-    └── realmobility_trash/           # Swing-lid trash bin assets</code></pre>
+    ├── realmobility_trash/           # Swing-lid trash bin assets
+    └── hdri/                         # HDRI environment lighting maps</code></pre>
 
 <p>The four kinematics descriptor YAMLs are bundled inside <code>rua_arena/sim/descriptors/</code>. Boot-test the simulator server on GPU 0:</p>
 <pre><code>export RUA_ASSETS_ROOT=/path/to/rua_assets

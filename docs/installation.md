@@ -10,11 +10,11 @@ This guide covers setting up **RUA-Arena** for both **lightweight offline analys
 - Python **3.10+** (3.11 recommended)
 - Linux or macOS
 
-### Full Physics Simulation Mode
-- **OS**: Ubuntu 22.04 LTS (recommended for Linux `setpriv` OS-kernel isolation)
-- **GPU**: NVIDIA RTX GPU with RT Cores (24 GB+ VRAM recommended per concurrent Isaac Sim instance; 48 GB+ RTX 5000 Ada / L40S / A6000 recommended for parallel multi-lane sweeps)
-- **NVIDIA Driver**: 535+ with CUDA 12.1+
-- **Simulator**: NVIDIA Isaac Sim 4.2+ / 4.5+ (accept EULA via `OMNI_KIT_ACCEPT_EULA=YES`)
+### Full Physics Simulation Mode (Verified on RTX Blackwell)
+- **OS**: Ubuntu 22.04 / 24.04 LTS (verified on Ubuntu 24.04.4 LTS; recommended for Linux `setpriv` OS-kernel isolation)
+- **GPU**: NVIDIA RTX GPU with RT Cores (24 GB+ VRAM per concurrent Isaac Sim instance; verified on **NVIDIA RTX PRO 5000 72GB Blackwell** and RTX 4090 / A6000)
+- **NVIDIA Driver**: **580+** (verified on `580.126.09`) with **CUDA 12.8** (`torch==2.7.0+cu128`)
+- **Simulator**: **NVIDIA Isaac Sim `5.1.0.0`** (`isaacsim==5.1.0.0`) + **Isaac Lab `0.54.3`** + `Python 3.11` (accept EULA via `OMNI_KIT_ACCEPT_EULA=YES`). Note: `isaacsim==5.1.0.0` is required for native RTX Blackwell (`sm_120`) support.
 - **System tools**: `git`, `bash`, `ffmpeg`, `util-linux` (`setpriv` on Linux)
 
 ---
@@ -66,17 +66,19 @@ Like **RoboDojo** and **RoboWild**, large binary OpenUSD meshes, textures, and r
 ```text
 ${RUA_ASSETS_ROOT}/
 ├── e0/
-│   └── all.tsv                       # Canonical asset registry (name -> relative USD path)
+│   └── all.tsv                       # Canonical asset registry (id -> relative USD path)
 └── assets/
-    ├── robots/
-    │   ├── franka/panda.urdf         # Single-arm source embodiment
-    │   ├── ur5e/ur5e_lula.urdf       # Single-arm target embodiment (+ Robotiq 2F-85)
-    │   ├── x5/                       # Bimanual source embodiment (Dual ARX X5)
-    │   └── yam/yam.urdf              # Bimanual target embodiment (Dual I2RT YAM)
-    ├── robodojo/                     # Room scenes and rigid manipulation assets
+    ├── robots/                       # Franka, UR5e (+ Robotiq), Dual ARX X5, Dual I2RT YAM
+    ├── Robotiq/                      # Robotiq 2F-85 gripper meshes
+    ├── artvip/                       # ArtVIP scenes and articulated tabletop objects (`artvip__*`)
+    ├── robodojo/                     # Indoor rooms and rigid manipulation objects
+    ├── robowild/                     # RoboWild tabletop items (`rw__*`)
+    ├── simready/                     # SimReady tabletop props
+    ├── allsides/                     # Rigid household objects
     ├── neoworld10k/                  # Articulated household containers (breadbox, etc.)
     ├── realmobility_gtask/           # Articulated rule-shift assets
-    └── realmobility_trash/           # Swing-lid trash bin assets
+    ├── realmobility_trash/           # Swing-lid trash bin assets
+    └── hdri/                         # HDRI environment lighting maps
 ```
 
 The four robot kinematics descriptor YAMLs (`franka_descriptor.yaml`, `ur5e_descriptor.yaml`, `x5_descriptor.yaml`, `yam_descriptor.yaml`) are bundled directly inside [`rua_arena/sim/descriptors/`](../rua_arena/sim/descriptors/).

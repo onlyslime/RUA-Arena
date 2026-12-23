@@ -67,7 +67,18 @@ import process_monitor  # noqa: E402
 import scene_styles  # noqa: E402
 
 E = os.environ.get("RUA_ASSETS_ROOT", str(Path(__file__).resolve().parents[2] / "assets"))
-ASSETS = {ln.split("\t")[1]: ln.rstrip("\n").split("\t")[2] for ln in open(f"{E}/e0/all.tsv")}
+
+
+def _resolve_asset_path(raw: str) -> str:
+    p = raw.strip()
+    return str(Path(E) / p) if not os.path.isabs(p) else p
+
+
+ASSETS = {
+    ln.split("\t")[1]: _resolve_asset_path(ln.rstrip("\n").split("\t")[2])
+    for ln in open(f"{E}/e0/all.tsv", encoding="utf-8")
+    if ln.strip() and len(ln.split("\t")) >= 3
+}
 
 # Natural-language instructions (level I1, the task card wording). No task ids are shown to the agent.
 INSTRUCTIONS = {

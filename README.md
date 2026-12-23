@@ -113,7 +113,7 @@ Released under the [Apache 2.0 License](LICENSE).
 
 <p align="center">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-475569?style=flat-square&logo=python&logoColor=white&labelColor=64748b" height="22"/>&nbsp;
-  <img alt="Isaac Sim 4.5" src="https://img.shields.io/badge/Isaac_Sim-4.5-475569?style=flat-square&logo=nvidia&logoColor=76B900&labelColor=64748b" height="22"/>&nbsp;
+  <img alt="Isaac Sim 5.1" src="https://img.shields.io/badge/Isaac_Sim-5.1-475569?style=flat-square&logo=nvidia&logoColor=76B900&labelColor=64748b" height="22"/>&nbsp;
   <img alt="30 Tasks | 539 Layouts" src="https://img.shields.io/badge/Tasks-30_Families_%7C_539_Layouts-475569?style=flat-square&labelColor=64748b" height="22"/>&nbsp;
   <img alt="License Apache-2.0" src="https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square&labelColor=64748b" height="22"/>
 </p>

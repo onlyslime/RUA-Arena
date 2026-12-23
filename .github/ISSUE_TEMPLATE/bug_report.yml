@@ -25,6 +25,6 @@ body:
     attributes:
       label: Environment
       description: OS, GPU model, NVIDIA Isaac Sim version, Python version.
-      placeholder: "Ubuntu 22.04, RTX 5000 Ada, Isaac Sim 4.5, Python 3.11"
+      placeholder: "Ubuntu 24.04, RTX PRO 5000 Blackwell, Driver 580, Isaac Sim 5.1.0.0, Python 3.11"
     validations:
       required: true
