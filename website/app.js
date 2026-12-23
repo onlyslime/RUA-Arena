@@ -732,7 +732,7 @@ function drawWheel() {
     const start = angle;
     angle += 2 * Math.PI * tasks.length / data.tasks.length;
     const mid = (start + angle) / 2;
-    const [x, y] = polar(i === 5 ? 160 : 156, mid);
+    const [x, y] = polar(i === 5 ? 162 : 158, mid);
     const isSpatial = name === 'Spatial Align';
     const label = isSpatial
       ? `<tspan x="${x}" dy="-3">Spatial</tspan><tspan x="${x}" dy="15">Align</tspan>`
@@ -741,31 +741,31 @@ function drawWheel() {
     const textY = isSpatial ? y : y + 4;
     const countY = isSpatial ? y + 30 : y + 22;
     return `<g class="slice domain" tabindex="0" role="button" style="--color:var(--domain-${i})">
-      <path d="${sector(116, 197, start, angle)}"/>
+      <path d="${sector(118, 197, start, angle)}"/>
       <image href="assets/icons/${domainIcons[i]}.svg" x="${x - 9}" y="${iconY}" width="18" height="18" style="pointer-events:none"/>
       <text x="${x}" y="${textY}">${label}</text><text class="count" x="${x}" y="${countY}">${tasks.length}</text>
     </g>`;
   });
   const inner = arms.map(({name, tasks}, i) => {
     const start = (i - .5) * Math.PI;
-    const r = i ? 91 : 102;
+    const r = i ? 106 : 95;
     return `<g class="slice arm" tabindex="0" role="button" style="--color:${i ? 'var(--clay)' : 'var(--accent)'}">
-      <path d="${sector(77, 116, start, start + Math.PI)}"/>
+      <path d="${sector(83, 118, start, start + Math.PI)}"/>
       <defs><path id="arc-${i}" d="M-${r} 0 A${r} ${r} 0 0 ${1-i} ${r} 0"/></defs>
       <text><textPath href="#arc-${i}" startOffset="50%">${name} · ${tasks.length} families</textPath></text>
     </g>`;
   });
   $('#wheel').innerHTML = outer.join('') + inner.join('') + `
-    <g class="disk" role="button" tabindex="0"><circle r="76"/>
-      <image href="assets/icons/robot_arm.svg" x="-9" y="-66" width="18" height="18" style="pointer-events:none"/>
+    <g class="disk" role="button" tabindex="0"><circle r="82"/>
+      <image href="assets/icons/robot_arm.svg" x="-9" y="-71" width="18" height="18" style="pointer-events:none"/>
       <text id="wheel-value"></text></g>`;
   function read({name, tasks}) {
     const single = tasks.filter(t => t.arm === 'single').length;
-    $('#wheel-value').innerHTML = `<tspan x="0" y="-33">${name}</tspan>
-      <tspan x="0" y="9" class="wheel-total">${total(tasks)}</tspan>
+    $('#wheel-value').innerHTML = `<tspan x="0" y="-36">${name}</tspan>
+      <tspan x="0" y="8" class="wheel-total">${total(tasks)}</tspan>
       <tspan x="0" y="27">instances</tspan>
       <tspan x="0" y="43">${tasks.length} families</tspan>
-      <tspan x="0" y="58" class="composition">${single} single · ${tasks.length - single} dual</tspan>`;
+      <tspan x="0" y="60" class="composition">${single} single · ${tasks.length - single} dual</tspan>`;
   }
   [...capabilities, ...arms, allTasks].forEach((item, i) => {
     const node = $('#wheel').children[i];
@@ -788,17 +788,18 @@ function showSplit(split) {
 function drawSplits() {
   const labels = ['Dev', 'Scene', 'Object', 'Task', 'Instr.', 'Emb.', 'Comp.'];
   const splitIcons = ['home', 'eye', 'cube', 'sliders', 'chat', 'robot_arm', 'sparkles'];
+  $('#splits').setAttribute('viewBox', '0 0 476 180');
   $('#splits').innerHTML = data.shiftAxes.map((split, i) => {
-    const top = 154 - split.layouts * 1.55;
-    const seam = 154 - split.single * 1.55;
+    const top = 130 - split.layouts * 1.3;
+    const seam = 130 - split.single * 1.3;
     return `<g transform="translate(${34 + i * 68} 0)" tabindex="0" role="button"
         aria-label="${i ? 'Compare' : 'Inspect'} ${split.id}, ${split.single} single-arm, ${split.layouts - split.single} bimanual">
-      <rect class="hit" x="-32" width="64" height="206" rx="6"/>
+      <rect class="hit" x="-32" width="64" height="180" rx="6"/>
       <rect fill="var(--clay)" x="-19" y="${top}" width="38" height="${seam - top - 1}" rx="3"/>
-      <rect fill="var(--accent)" x="-19" y="${seam}" width="38" height="${154 - seam}" rx="2"/>
+      <rect fill="var(--accent)" x="-19" y="${seam}" width="38" height="${130 - seam}" rx="2"/>
       <text y="${top - 8}" class="count">${split.layouts}</text>
-      <text y="175">${labels[i]}</text>
-      <image href="assets/icons/${splitIcons[i]}.svg" x="-8" y="184" width="16" height="16" style="pointer-events:none"/>
+      <text y="150">${labels[i]}</text>
+      <image href="assets/icons/${splitIcons[i]}.svg" x="-8" y="159" width="16" height="16" style="pointer-events:none"/>
     </g>`;
   }).join('');
   $$('#splits g').forEach((node, i) => {
