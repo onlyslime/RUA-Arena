@@ -20,7 +20,7 @@
 
 ## News
 
-- **December 22, 2026** — Released the [RUA-Arena paper](https://arxiv.org/pdf/2612.37516) ([Hugging Face](https://huggingface.co/papers/2612.37516)) and open-sourced the code and [documentation](https://xwzhang221.github.io/RUA-Arena/doc/).
+- **December 22, 2026** — Released the [RUA-Arena paper](https://arxiv.org/pdf/2612.37516) ([Hugging Face](https://huggingface.co/papers/2612.37516)), code, [OpenUSD simulation assets](https://huggingface.co/datasets/XingwuZhang/RUA-Arena-Assets), and [documentation](https://xwzhang221.github.io/RUA-Arena/doc/).
 
 ## ✨ Highlights
 
@@ -30,7 +30,7 @@
 
 <p align="center"><em>Overview of RUA-Arena. RUA-Arena benchmarks recursive self-improvement (RSI) harnesses with a frozen foundation model across 30 contact-rich manipulation families, 539 oracle-verified OpenUSD instances, 4 robot embodiments, 6 controlled distribution shifts, OS-kernel isolation, and time-aware evaluation.</em></p>
 
-> RUA-Arena provides the isolated Isaac Sim JSON-RPC simulator server, 30 task families (539 verified layouts), `ProcessMonitor`, OS-kernel confinement seals, offline scoring and reproduction tools, and adapters for six external RSI harnesses. Upstream RSI repositories and OpenUSD meshes are configured separately via `RUA_*` environment variables.
+> RUA-Arena provides the isolated Isaac Sim JSON-RPC simulator server, 30 task families (539 verified layouts), `ProcessMonitor`, OS-kernel confinement seals, offline scoring and reproduction tools, and adapters for six external RSI harnesses. Download the OpenUSD simulation assets from [Hugging Face](https://huggingface.co/datasets/XingwuZhang/RUA-Arena-Assets) and configure paths via `RUA_*` environment variables.
 
 - 🔁 **Practice -> Freeze -> Transfer protocol** — holds the foundation model, RGB-only observation interface, and 6-DoF action channel fixed while testing whether learned harness artifacts transfer after SHA-256 read-only freezing.
 - 🧭 **Six controlled distribution shifts** — pairs `Dev` with five single-factor axes (`G-Scene`, `G-Obj`, `G-Task`, `G-Instr`, `G-Emb`) plus a simultaneous 5-in-1 compositional split (`G-All`).

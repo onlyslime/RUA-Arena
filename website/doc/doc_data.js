@@ -480,6 +480,10 @@
       <td><a href="https://github.com/xwzhang221/RUA-Arena" target="_blank" rel="noopener">RUA-Arena</a></td>
     </tr>
     <tr>
+      <th>Assets</th>
+      <td><a href="https://huggingface.co/datasets/XingwuZhang/RUA-Arena-Assets" target="_blank" rel="noopener">Hugging Face (OpenUSD bundle)</a></td>
+    </tr>
+    <tr>
       <th>Leaderboard</th>
       <td><a href="../#leaderboard">View leaderboard</a></td>
     </tr>
@@ -580,8 +584,12 @@ rua-arena info</code></pre>
 <pre><code>cp .env.example .env</code></pre>
 <p>Edit <code>.env</code> to set <code>RUA_ASSETS_ROOT</code>, <code>RUA_ISAAC_PYTHON</code>, and optional model/harness paths. See <a href="#usage/configurations">Configurations</a> for all supported variables.</p>
 
-<h2>4. Simulation assets layout</h2>
-<p>Large OpenUSD meshes, textures, and robot URDFs are distributed separately from the git repository. Extract the asset bundle under <code>RUA_ASSETS_ROOT</code>:</p>
+<h2>4. Download &amp; configure simulation assets</h2>
+<p>The portable OpenUSD simulation asset bundle (~16 GB, 6,151 files covering all 4 robots, 8 scenes, 100 tabletop objects, articulated containers, and HDRI maps) is hosted publicly on Hugging Face at <a href="https://huggingface.co/datasets/XingwuZhang/RUA-Arena-Assets" target="_blank" rel="noopener">XingwuZhang/RUA-Arena-Assets</a>:</p>
+<pre><code>pip install -U huggingface_hub
+hf download XingwuZhang/RUA-Arena-Assets --repo-type dataset --local-dir ./rua_assets
+export RUA_ASSETS_ROOT=\$(pwd)/rua_assets</code></pre>
+<p>The downloaded bundle directly matches the directory layout expected under <code>RUA_ASSETS_ROOT</code>:</p>
 
 <pre><code>\${RUA_ASSETS_ROOT}/
 ├── e0/

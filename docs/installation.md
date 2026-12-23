@@ -59,9 +59,17 @@ Key environment variables resolved by [`rua_arena/config.py`](../rua_arena/confi
 
 ---
 
-## 4. Simulation Assets Layout
+## 4. Download & Configure Simulation Assets
 
-Like **RoboDojo** and **RoboWild**, large binary OpenUSD meshes, textures, and robot URDFs are distributed separately from the lightweight git repository. Place the extracted asset bundle under `RUA_ASSETS_ROOT` with the following structure:
+The portable OpenUSD simulation asset bundle (~16 GB, 6,151 files covering all 4 robots, 8 scenes, 100 tabletop objects, articulated rule-shift containers, and HDRI lighting) is hosted publicly on Hugging Face at [**XingwuZhang/RUA-Arena-Assets**](https://huggingface.co/datasets/XingwuZhang/RUA-Arena-Assets):
+
+```bash
+pip install -U huggingface_hub
+hf download XingwuZhang/RUA-Arena-Assets --repo-type dataset --local-dir ./rua_assets
+export RUA_ASSETS_ROOT=$(pwd)/rua_assets
+```
+
+The downloaded directory matches the exact layout expected by `RUA_ASSETS_ROOT` (with portable relative paths in `e0/all.tsv` and all articulated asset metadata):
 
 ```text
 ${RUA_ASSETS_ROOT}/
