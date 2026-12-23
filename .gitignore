@@ -1,0 +1,26 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.env
+
+# Large simulation assets, model checkpoints, and local evaluation runs
+/assets/
+/models/
+/external_harnesses/
+/runs/
+/eval_outputs/
+
+# Internal manuscript sources and local raw scratch artifacts
+/data/
+/paper/
+/scripts/
+/website/assets/renders/
+/website/assets/showcase/
+/website/assets/showcase_crops/
+paper/figure_candidates/

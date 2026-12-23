@@ -1,0 +1,10 @@
+# Optional RGB-only shared perception stack dependencies (SAM 3.1 + DA3-GIANT + GraspGenX)
+# Install into a dedicated CUDA virtual environment (see docs/installation.md).
+torch>=2.2.0
+torchvision>=0.17.0
+opencv-python>=4.9.0
+scipy>=1.11.0
+trimesh>=4.0.0
+einops>=0.7.0
+timm>=0.9.16
+huggingface-hub>=0.23.0

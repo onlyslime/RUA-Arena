@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug in RUA-Arena simulation, harness isolation, or metrics.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Command run: ...
+        2. Task / Split / Harness: ...
+        3. Error traceback or log snippet: ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, GPU model, NVIDIA Isaac Sim version, Python version.
+      placeholder: "Ubuntu 22.04, RTX 5000 Ada, Isaac Sim 4.5, Python 3.11"
+    validations:
+      required: true

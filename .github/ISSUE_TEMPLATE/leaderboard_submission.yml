@@ -1,0 +1,56 @@
+name: Leaderboard Submission
+description: Submit verified 30-task RUA-Arena evaluation results for a new RUA / RSI harness or backbone.
+title: "[Leaderboard]: <Harness Name> on <Backbone>"
+labels: ["leaderboard"]
+body:
+  - type: input
+    id: harness
+    attributes:
+      label: Harness Name and Repository URL
+      placeholder: "MyRSIHarness (https://github.com/org/repo)"
+    validations:
+      required: true
+  - type: input
+    id: backbone
+    attributes:
+      label: Pinned Foundation Model and Reasoning Effort
+      placeholder: "e.g., GPT-6.3 Astra (medium effort, fast mode disabled)"
+    validations:
+      required: true
+  - type: dropdown
+    id: visual_input
+    attributes:
+      label: Visual Input Configuration
+      options:
+        - Raw RGB + Pinhole Calibration
+        - RGB + Shared RGB Perception Server (SAM 3.1 / DA3 / GraspGenX)
+        - Custom RGB-Only Perception (please describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Summary Metrics (30 tasks, 210 canonical episodes)
+      placeholder: |
+        - Dev SR (%):
+        - OOD Macro SR (%):
+        - OOD Score (0-100):
+        - AT-SR_OOD(600):
+        - Time-SPL_OOD:
+        - Overfit Gap (pp):
+        - Mean Wall-Clock Time (s):
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Protocol Compliance Checklist
+      options:
+        - label: RGB-only sensing (no simulator depth, masks, or ground-truth poses)
+          required: true
+        - label: Stage 1 capped at K=6 Dev rollouts per family with SHA-256 read-only freeze before Stage 2
+          required: true
+        - label: Single autonomous Stage 2 rollout per split with zero test-time writes, retries, or rewards
+          required: true
+        - label: 100% of passing episodes verified by ProcessMonitor with zero violations
+          required: true

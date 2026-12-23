@@ -1,0 +1,3878 @@
+{
+  "neon": {
+    "missing_cells": [],
+    "fp_audit": {
+      "total_rows": 1470,
+      "pass_rows": 501,
+      "scanned_pass": 501,
+      "missing_pass_json": 0,
+      "no_monitor": 0,
+      "suspicious_pass": 0,
+      "total_overrides": 55,
+      "by_fw_overrides": {
+        "zero_shot": 8,
+        "rpent": 7,
+        "enpire": 6,
+        "aspire": 3,
+        "embodiedevo": 9,
+        "roborsi": 8,
+        "seek": 14
+      },
+      "by_viol_type": {
+        "strict:gripper_not_clear_movable:D23_double_door_cabinet": 4,
+        "strict:gripper_inside_carcass:D23_double_door_cabinet": 4,
+        "strict:gripper_not_clear_movable:D26_bimanual_sleeve_slide": 7,
+        "strict:fixture_yaw_spin:laptop_base:47.6deg>18.0deg": 1,
+        "strict:gripper_inside_carcass:D32_bimanual_pitcher_pour": 1,
+        "strict:gripper_not_clear_movable:H27_multi_drawer_sort": 5,
+        "strict:fixture_xy_drift:box_body:0.128m>0.085m": 1,
+        "passive_knocked_over": 2,
+        "strict:fixture_xy_drift:box_body:0.298m>0.085m": 1,
+        "strict:fixture_xy_drift:basket_base:0.186m>0.140m": 1,
+        "strict:fixture_xy_drift:basket_base:0.159m>0.140m": 1,
+        "strict:fixture_yaw_spin:laptop_base:45.3deg>18.0deg": 1,
+        "strict:fixture_xy_drift:box_body:0.154m>0.085m": 1,
+        "strict:fixture_xy_drift:box_body:0.328m>0.085m": 1,
+        "strict:fixture_yaw_spin:basket_base:58.8deg>30.0deg": 1,
+        "strict:fixture_xy_drift:basket_base:0.160m>0.140m": 1,
+        "strict:fixture_yaw_spin:laptop_base:22.3deg>18.0deg": 1,
+        "D33_debris_hand_lifted_too_high": 3,
+        "strict:gripper_not_clear_movable:H01_lamp_on_book": 2,
+        "ever_off_table": 3,
+        "D2_stack_toppled_mid_episode": 1,
+        "strict:fixture_xy_drift:lamp_base:0.142m>0.085m": 1,
+        "strict:fixture_yaw_spin:drawer_cab:50.8deg>18.0deg": 1,
+        "strict:gripper_inside_carcass:D3_spring_drawer": 4,
+        "strict:gripper_not_clear_movable:D3_spring_drawer": 6,
+        "strict:fixture_xy_drift:box_body:0.453m>0.085m": 1,
+        "strict:gripper_not_clear_movable:D27_bimanual_carton_unpack": 3,
+        "strict:fixture_yaw_spin:drawer_cab:33.8deg>18.0deg": 1,
+        "strict:fixture_xy_drift:drawer_cab:0.187m>0.075m": 1,
+        "strict:fixture_xy_drift:box_body:0.335m>0.085m": 1,
+        "strict:fixture_yaw_spin:laptop_base:19.8deg>18.0deg": 1,
+        "strict:fixture_yaw_spin:laptop_base:24.5deg>18.0deg": 1,
+        "strict:gripper_not_clear_movable:D30_laptop_stabilize_open": 1,
+        "strict:gripper_not_clear_movable:D31_drawer_kit_bimanual": 1,
+        "strict:gripper_inside_carcass:D31_drawer_kit_bimanual": 1,
+        "strict:gripper_not_clear_movable:H26_trash_bin_dispose": 1,
+        "strict:gripper_inside_carcass:H27_multi_drawer_sort": 2,
+        "strict:gripper_not_clear_movable:H28_toolbox_unlatch_open": 2,
+        "strict:fixture_xy_drift:toolbox_base:0.166m>0.160m": 1,
+        "strict:fixture_yaw_spin:toolbox_base:28.6deg>24.0deg": 1
+      },
+      "by_fw_viol": {
+        "zero_shot": {
+          "strict:gripper_not_clear_movable:D23_double_door_cabinet": 1,
+          "strict:gripper_inside_carcass:D23_double_door_cabinet": 1,
+          "strict:gripper_not_clear_movable:D26_bimanual_sleeve_slide": 4,
+          "strict:fixture_yaw_spin:laptop_base:47.6deg>18.0deg": 1,
+          "strict:gripper_inside_carcass:D32_bimanual_pitcher_pour": 1,
+          "strict:gripper_not_clear_movable:H27_multi_drawer_sort": 1
+        },
+        "rpent": {
+          "strict:fixture_xy_drift:box_body:0.128m>0.085m": 1,
+          "passive_knocked_over": 1,
+          "strict:fixture_xy_drift:box_body:0.298m>0.085m": 1,
+          "strict:fixture_xy_drift:basket_base:0.186m>0.140m": 1,
+          "strict:fixture_xy_drift:basket_base:0.159m>0.140m": 1,
+          "strict:gripper_not_clear_movable:D23_double_door_cabinet": 2,
+          "strict:gripper_inside_carcass:D23_double_door_cabinet": 2,
+          "strict:fixture_yaw_spin:laptop_base:45.3deg>18.0deg": 1
+        },
+        "enpire": {
+          "strict:fixture_xy_drift:box_body:0.154m>0.085m": 1,
+          "strict:fixture_xy_drift:box_body:0.328m>0.085m": 1,
+          "strict:fixture_yaw_spin:basket_base:58.8deg>30.0deg": 1,
+          "strict:fixture_xy_drift:basket_base:0.160m>0.140m": 1,
+          "strict:fixture_yaw_spin:laptop_base:22.3deg>18.0deg": 1,
+          "D33_debris_hand_lifted_too_high": 1
+        },
+        "aspire": {
+          "strict:gripper_not_clear_movable:H01_lamp_on_book": 1,
+          "strict:gripper_not_clear_movable:D26_bimanual_sleeve_slide": 1,
+          "ever_off_table": 1
+        },
+        "embodiedevo": {
+          "D2_stack_toppled_mid_episode": 1,
+          "strict:fixture_xy_drift:lamp_base:0.142m>0.085m": 1,
+          "passive_knocked_over": 1,
+          "strict:gripper_not_clear_movable:H01_lamp_on_book": 1,
+          "strict:fixture_yaw_spin:drawer_cab:50.8deg>18.0deg": 1,
+          "strict:gripper_inside_carcass:D3_spring_drawer": 1,
+          "strict:gripper_not_clear_movable:D3_spring_drawer": 2,
+          "strict:fixture_xy_drift:box_body:0.453m>0.085m": 1,
+          "strict:gripper_not_clear_movable:D27_bimanual_carton_unpack": 1,
+          "ever_off_table": 1,
+          "D33_debris_hand_lifted_too_high": 2
+        },
+        "roborsi": {
+          "strict:gripper_not_clear_movable:D3_spring_drawer": 3,
+          "strict:gripper_inside_carcass:D3_spring_drawer": 3,
+          "strict:fixture_yaw_spin:drawer_cab:33.8deg>18.0deg": 1,
+          "strict:fixture_xy_drift:drawer_cab:0.187m>0.075m": 1,
+          "strict:fixture_xy_drift:box_body:0.335m>0.085m": 1,
+          "strict:gripper_not_clear_movable:D23_double_door_cabinet": 1,
+          "strict:gripper_inside_carcass:D23_double_door_cabinet": 1,
+          "ever_off_table": 1,
+          "strict:fixture_yaw_spin:laptop_base:19.8deg>18.0deg": 1,
+          "strict:fixture_yaw_spin:laptop_base:24.5deg>18.0deg": 1
+        },
+        "seek": {
+          "strict:gripper_not_clear_movable:D3_spring_drawer": 1,
+          "strict:gripper_not_clear_movable:D26_bimanual_sleeve_slide": 2,
+          "strict:gripper_not_clear_movable:D27_bimanual_carton_unpack": 2,
+          "strict:gripper_not_clear_movable:D30_laptop_stabilize_open": 1,
+          "strict:gripper_not_clear_movable:D31_drawer_kit_bimanual": 1,
+          "strict:gripper_inside_carcass:D31_drawer_kit_bimanual": 1,
+          "strict:gripper_not_clear_movable:H26_trash_bin_dispose": 1,
+          "strict:gripper_not_clear_movable:H27_multi_drawer_sort": 4,
+          "strict:gripper_inside_carcass:H27_multi_drawer_sort": 2,
+          "strict:gripper_not_clear_movable:H28_toolbox_unlatch_open": 2,
+          "strict:fixture_xy_drift:toolbox_base:0.166m>0.160m": 1,
+          "strict:fixture_yaw_spin:toolbox_base:28.6deg>24.0deg": 1
+        }
+      },
+      "override_examples": [
+        {
+          "fw": "zero_shot",
+          "task": "D23_double_door_cabinet",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D23_double_door_cabinet",
+            "gripper_inside_carcass:D23_double_door_cabinet"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Obj",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Instr",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Emb",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_yaw_spin:laptop_base:47.6deg>18.0deg"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D32_bimanual_pitcher_pour",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_inside_carcass:D32_bimanual_pitcher_pour"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "H27_multi_drawer_sort",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H27_multi_drawer_sort"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D3_spring_drawer",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:box_body:0.128m>0.085m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D3_spring_drawer",
+          "sub": "G-All",
+          "viols": [
+            "passive_knocked_over: box_body: cos=0.715 < 0.75 at t=4788"
+          ],
+          "sf": [
+            "fixture_xy_drift:box_body:0.298m>0.085m"
+          ],
+          "score": 0.0
+        },
+        {
+          "fw": "rpent",
+          "task": "H03_unfold_basket",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:basket_base:0.186m>0.140m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "H03_unfold_basket",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:basket_base:0.159m>0.140m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D23_double_door_cabinet",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D23_double_door_cabinet",
+            "gripper_inside_carcass:D23_double_door_cabinet"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D23_double_door_cabinet",
+          "sub": "G-Emb",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D23_double_door_cabinet",
+            "gripper_inside_carcass:D23_double_door_cabinet"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_yaw_spin:laptop_base:45.3deg>18.0deg"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "enpire",
+          "task": "D3_spring_drawer",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:box_body:0.154m>0.085m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "enpire",
+          "task": "D3_spring_drawer",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:box_body:0.328m>0.085m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "enpire",
+          "task": "H03_unfold_basket",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "fixture_yaw_spin:basket_base:58.8deg>30.0deg"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "enpire",
+          "task": "H03_unfold_basket",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:basket_base:0.160m>0.140m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "enpire",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_yaw_spin:laptop_base:22.3deg>18.0deg"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "enpire",
+          "task": "D33_bimanual_sweep_dustpan",
+          "sub": "Dev",
+          "viols": [
+            "D33_debris_hand_lifted_too_high: cube1 min_z=0.044m > 0.038m sustained at t=4008"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "aspire",
+          "task": "H01_lamp_on_book",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H01_lamp_on_book"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "aspire",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "aspire",
+          "task": "H11_shelf_book_insert",
+          "sub": "G-All",
+          "viols": [
+            "ever_off_table: item0: min_z=-0.061m at t=5280"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D2_notebook_from_stack",
+          "sub": "Dev",
+          "viols": [
+            "D2_stack_toppled_mid_episode: nb drift=0.035m h=0.135m sep=0.045m z_dev=0.049m at t=6336"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "H01_lamp_on_book",
+          "sub": "G-Obj",
+          "viols": [
+            "passive_knocked_over: lamp_base: cos=0.760 < 0.78 at t=8064"
+          ],
+          "sf": [
+            "fixture_xy_drift:lamp_base:0.142m>0.085m"
+          ],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "H01_lamp_on_book",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H01_lamp_on_book"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D3_spring_drawer",
+          "sub": "G-Emb",
+          "viols": [],
+          "sf": [
+            "fixture_yaw_spin:drawer_cab:50.8deg>18.0deg",
+            "gripper_not_clear_movable:D3_spring_drawer",
+            "gripper_inside_carcass:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D3_spring_drawer",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:box_body:0.453m>0.085m",
+            "gripper_not_clear_movable:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D27_bimanual_carton_unpack",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D27_bimanual_carton_unpack"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "H11_shelf_book_insert",
+          "sub": "G-All",
+          "viols": [
+            "ever_off_table: item0: min_z=-0.063m at t=4632"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D33_bimanual_sweep_dustpan",
+          "sub": "Dev",
+          "viols": [
+            "D33_debris_hand_lifted_too_high: cube0 min_z=0.057m > 0.055m at t=7812"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D33_bimanual_sweep_dustpan",
+          "sub": "G-Emb",
+          "viols": [
+            "D33_debris_hand_lifted_too_high: cube1 min_z=0.051m > 0.038m sustained at t=3144"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "D3_spring_drawer",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D3_spring_drawer",
+            "gripper_inside_carcass:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "D3_spring_drawer",
+          "sub": "G-Obj",
+          "viols": [],
+          "sf": [
+            "gripper_inside_carcass:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "D3_spring_drawer",
+          "sub": "G-Instr",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:drawer_cab:0.187m>0.075m",
+            "fixture_yaw_spin:drawer_cab:33.8deg>18.0deg",
+            "gripper_not_clear_movable:D3_spring_drawer",
+            "gripper_inside_carcass:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "D3_spring_drawer",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:box_body:0.335m>0.085m",
+            "gripper_not_clear_movable:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "D23_double_door_cabinet",
+          "sub": "G-Obj",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D23_double_door_cabinet",
+            "gripper_inside_carcass:D23_double_door_cabinet"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "H11_shelf_book_insert",
+          "sub": "G-All",
+          "viols": [
+            "ever_off_table: item0: min_z=-0.058m at t=3852"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "G-Obj",
+          "viols": [],
+          "sf": [
+            "fixture_yaw_spin:laptop_base:19.8deg>18.0deg"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "G-Emb",
+          "viols": [],
+          "sf": [
+            "fixture_yaw_spin:laptop_base:24.5deg>18.0deg"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D3_spring_drawer",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Instr",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D27_bimanual_carton_unpack",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D27_bimanual_carton_unpack"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D27_bimanual_carton_unpack",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D27_bimanual_carton_unpack"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "G-Obj",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D30_laptop_stabilize_open"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D31_drawer_kit_bimanual",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D31_drawer_kit_bimanual",
+            "gripper_inside_carcass:D31_drawer_kit_bimanual"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H26_trash_bin_dispose",
+          "sub": "G-Instr",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H26_trash_bin_dispose"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H27_multi_drawer_sort",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H27_multi_drawer_sort"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H27_multi_drawer_sort",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H27_multi_drawer_sort"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H27_multi_drawer_sort",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H27_multi_drawer_sort",
+            "gripper_inside_carcass:H27_multi_drawer_sort"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H27_multi_drawer_sort",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H27_multi_drawer_sort",
+            "gripper_inside_carcass:H27_multi_drawer_sort"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H28_toolbox_unlatch_open"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:toolbox_base:0.166m>0.160m",
+            "fixture_yaw_spin:toolbox_base:28.6deg>24.0deg",
+            "gripper_not_clear_movable:H28_toolbox_unlatch_open"
+          ],
+          "score": 50.0
+        }
+      ]
+    },
+    "summary": {
+      "zero_shot": {
+        "subsets_sr": {
+          "Dev": 23.33,
+          "G-Scene": 33.33,
+          "G-Obj": 20.0,
+          "G-Task": 26.67,
+          "G-Instr": 20.0,
+          "G-Emb": 30.0,
+          "G-All": 16.67
+        },
+        "dev_sr": 23.33,
+        "ood_macro": 24.44,
+        "ood_score": 32.26,
+        "gap": -1.11,
+        "retention": 104.8,
+        "single_ood_sr": 30.0,
+        "dual_ood_sr": 18.89,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 44,
+          "sr": 24.44,
+          "score": 32.26,
+          "avg_wall": 615.8,
+          "s_per_step": 19.87,
+          "sr240": 2.22,
+          "sr300": 5.56,
+          "sr600": 17.78,
+          "at300": 1.15,
+          "at600": 6.51,
+          "spl_t": 8.84,
+          "at_legacy360": 2.32,
+          "tts": 2519.2,
+          "horizons": {
+            "180": 0.16,
+            "240": 0.35,
+            "300": 1.15,
+            "360": 2.03,
+            "480": 4.21,
+            "600": 6.51,
+            "900": 11.49,
+            "1200": 14.62
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 51,
+          "sr": 24.29,
+          "score": 32.91,
+          "avg_wall": 608.0,
+          "s_per_step": 19.86,
+          "sr240": 1.9,
+          "sr300": 5.71,
+          "sr600": 18.1,
+          "at300": 1.09,
+          "at600": 6.83,
+          "spl_t": 8.78,
+          "at_legacy360": 2.28,
+          "tts": 2503.3,
+          "horizons": {
+            "180": 0.13,
+            "240": 0.3,
+            "300": 1.09,
+            "360": 1.99,
+            "480": 4.45,
+            "600": 6.83,
+            "900": 11.75,
+            "1200": 14.79
+          }
+        },
+        "cond_ood_given_dev_pass": 64.3,
+        "n_dev_pass_tasks": 7,
+        "cond_ood_given_dev_fail": 12.3,
+        "n_dev_fail_tasks": 23,
+        "delta_rsi": 0.0
+      },
+      "rpent": {
+        "subsets_sr": {
+          "Dev": 43.33,
+          "G-Scene": 43.33,
+          "G-Obj": 36.67,
+          "G-Task": 33.33,
+          "G-Instr": 53.33,
+          "G-Emb": 43.33,
+          "G-All": 36.67
+        },
+        "dev_sr": 43.33,
+        "ood_macro": 41.11,
+        "ood_score": 49.67,
+        "gap": 2.22,
+        "retention": 94.9,
+        "single_ood_sr": 41.11,
+        "dual_ood_sr": 41.11,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 74,
+          "sr": 41.11,
+          "score": 49.67,
+          "avg_wall": 454.4,
+          "s_per_step": 16.18,
+          "sr240": 2.22,
+          "sr300": 10.0,
+          "sr600": 39.44,
+          "at300": 1.51,
+          "at600": 15.44,
+          "spl_t": 17.5,
+          "at_legacy360": 4.55,
+          "tts": 1105.4,
+          "horizons": {
+            "180": 0.08,
+            "240": 0.36,
+            "300": 1.51,
+            "360": 3.98,
+            "480": 9.88,
+            "600": 15.44,
+            "900": 23.84,
+            "1200": 28.15
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 87,
+          "sr": 41.43,
+          "score": 49.87,
+          "avg_wall": 450.8,
+          "s_per_step": 16.03,
+          "sr240": 2.86,
+          "sr300": 11.9,
+          "sr600": 40.0,
+          "at300": 1.91,
+          "at600": 16.15,
+          "spl_t": 18.25,
+          "at_legacy360": 5.29,
+          "tts": 1088.1,
+          "horizons": {
+            "180": 0.06,
+            "240": 0.45,
+            "300": 1.91,
+            "360": 4.63,
+            "480": 10.62,
+            "600": 16.15,
+            "900": 24.43,
+            "1200": 28.68
+          }
+        },
+        "cond_ood_given_dev_pass": 65.4,
+        "n_dev_pass_tasks": 13,
+        "cond_ood_given_dev_fail": 22.5,
+        "n_dev_fail_tasks": 17,
+        "delta_rsi": 16.67
+      },
+      "enpire": {
+        "subsets_sr": {
+          "Dev": 50.0,
+          "G-Scene": 53.33,
+          "G-Obj": 50.0,
+          "G-Task": 40.0,
+          "G-Instr": 63.33,
+          "G-Emb": 56.67,
+          "G-All": 26.67
+        },
+        "dev_sr": 50.0,
+        "ood_macro": 48.33,
+        "ood_score": 58.1,
+        "gap": 1.67,
+        "retention": 96.7,
+        "single_ood_sr": 38.89,
+        "dual_ood_sr": 57.78,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 87,
+          "sr": 48.33,
+          "score": 58.1,
+          "avg_wall": 427.0,
+          "s_per_step": 15.26,
+          "sr240": 10.56,
+          "sr300": 18.33,
+          "sr600": 45.56,
+          "at300": 4.56,
+          "at600": 19.76,
+          "spl_t": 24.17,
+          "at_legacy360": 8.49,
+          "tts": 883.5,
+          "horizons": {
+            "180": 0.54,
+            "240": 2.39,
+            "300": 4.56,
+            "360": 7.43,
+            "480": 13.69,
+            "600": 19.76,
+            "900": 29.02,
+            "1200": 33.85
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 102,
+          "sr": 48.57,
+          "score": 57.98,
+          "avg_wall": 424.5,
+          "s_per_step": 15.27,
+          "sr240": 10.48,
+          "sr300": 19.52,
+          "sr600": 45.71,
+          "at300": 4.62,
+          "at600": 20.25,
+          "spl_t": 24.58,
+          "at_legacy360": 8.79,
+          "tts": 873.9,
+          "horizons": {
+            "180": 0.47,
+            "240": 2.34,
+            "300": 4.62,
+            "360": 7.69,
+            "480": 14.25,
+            "600": 20.25,
+            "900": 29.45,
+            "1200": 34.23
+          }
+        },
+        "cond_ood_given_dev_pass": 70.0,
+        "n_dev_pass_tasks": 15,
+        "cond_ood_given_dev_fail": 26.7,
+        "n_dev_fail_tasks": 15,
+        "delta_rsi": 23.89
+      },
+      "aspire": {
+        "subsets_sr": {
+          "Dev": 26.67,
+          "G-Scene": 30.0,
+          "G-Obj": 23.33,
+          "G-Task": 13.33,
+          "G-Instr": 30.0,
+          "G-Emb": 13.33,
+          "G-All": 0.0
+        },
+        "dev_sr": 26.67,
+        "ood_macro": 18.33,
+        "ood_score": 26.43,
+        "gap": 8.34,
+        "retention": 68.8,
+        "single_ood_sr": 23.33,
+        "dual_ood_sr": 13.33,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 33,
+          "sr": 18.33,
+          "score": 26.43,
+          "avg_wall": 478.2,
+          "s_per_step": 14.59,
+          "sr240": 5.56,
+          "sr300": 8.33,
+          "sr600": 17.22,
+          "at300": 2.47,
+          "at600": 8.47,
+          "spl_t": 9.65,
+          "at_legacy360": 4.37,
+          "tts": 2608.2,
+          "horizons": {
+            "180": 0.47,
+            "240": 1.49,
+            "300": 2.47,
+            "360": 3.83,
+            "480": 6.46,
+            "600": 8.47,
+            "900": 11.65,
+            "1200": 13.32
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 41,
+          "sr": 19.52,
+          "score": 27.13,
+          "avg_wall": 472.3,
+          "s_per_step": 14.4,
+          "sr240": 6.67,
+          "sr300": 9.52,
+          "sr600": 18.57,
+          "at300": 3.0,
+          "at600": 9.31,
+          "spl_t": 10.53,
+          "at_legacy360": 5.07,
+          "tts": 2418.9,
+          "horizons": {
+            "180": 0.56,
+            "240": 1.79,
+            "300": 3.0,
+            "360": 4.44,
+            "480": 7.15,
+            "600": 9.31,
+            "900": 12.62,
+            "1200": 14.35
+          }
+        },
+        "cond_ood_given_dev_pass": 50.0,
+        "n_dev_pass_tasks": 8,
+        "cond_ood_given_dev_fail": 6.8,
+        "n_dev_fail_tasks": 22,
+        "delta_rsi": -6.11
+      },
+      "embodiedevo": {
+        "subsets_sr": {
+          "Dev": 53.33,
+          "G-Scene": 36.67,
+          "G-Obj": 36.67,
+          "G-Task": 50.0,
+          "G-Instr": 46.67,
+          "G-Emb": 53.33,
+          "G-All": 36.67
+        },
+        "dev_sr": 53.33,
+        "ood_macro": 43.33,
+        "ood_score": 53.13,
+        "gap": 10.0,
+        "retention": 81.3,
+        "single_ood_sr": 38.89,
+        "dual_ood_sr": 47.78,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 78,
+          "sr": 43.33,
+          "score": 53.13,
+          "avg_wall": 470.4,
+          "s_per_step": 16.25,
+          "sr240": 8.89,
+          "sr300": 15.0,
+          "sr600": 38.89,
+          "at300": 4.57,
+          "at600": 17.64,
+          "spl_t": 21.34,
+          "at_legacy360": 7.98,
+          "tts": 1085.6,
+          "horizons": {
+            "180": 1.17,
+            "240": 2.62,
+            "300": 4.57,
+            "360": 6.98,
+            "480": 12.89,
+            "600": 17.64,
+            "900": 25.6,
+            "1200": 29.97
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 94,
+          "sr": 44.76,
+          "score": 53.98,
+          "avg_wall": 454.7,
+          "s_per_step": 15.79,
+          "sr240": 10.48,
+          "sr300": 17.62,
+          "sr600": 40.95,
+          "at300": 5.28,
+          "at600": 19.23,
+          "spl_t": 22.98,
+          "at_legacy360": 9.19,
+          "tts": 1015.8,
+          "horizons": {
+            "180": 1.33,
+            "240": 2.98,
+            "300": 5.28,
+            "360": 8.05,
+            "480": 14.34,
+            "600": 19.23,
+            "900": 27.22,
+            "1200": 31.56
+          }
+        },
+        "cond_ood_given_dev_pass": 58.3,
+        "n_dev_pass_tasks": 16,
+        "cond_ood_given_dev_fail": 26.2,
+        "n_dev_fail_tasks": 14,
+        "delta_rsi": 18.89
+      },
+      "roborsi": {
+        "subsets_sr": {
+          "Dev": 46.67,
+          "G-Scene": 50.0,
+          "G-Obj": 40.0,
+          "G-Task": 43.33,
+          "G-Instr": 50.0,
+          "G-Emb": 50.0,
+          "G-All": 43.33
+        },
+        "dev_sr": 46.67,
+        "ood_macro": 46.11,
+        "ood_score": 55.06,
+        "gap": 0.56,
+        "retention": 98.8,
+        "single_ood_sr": 38.89,
+        "dual_ood_sr": 53.33,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 83,
+          "sr": 46.11,
+          "score": 55.06,
+          "avg_wall": 611.1,
+          "s_per_step": 22.39,
+          "sr240": 0.0,
+          "sr300": 0.56,
+          "sr600": 36.11,
+          "at300": 0.02,
+          "at600": 8.54,
+          "spl_t": 14.61,
+          "at_legacy360": 0.54,
+          "tts": 1325.3,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.02,
+            "360": 0.47,
+            "480": 3.11,
+            "600": 8.54,
+            "900": 19.53,
+            "1200": 26.06
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 97,
+          "sr": 46.19,
+          "score": 54.8,
+          "avg_wall": 607.0,
+          "s_per_step": 22.3,
+          "sr240": 0.0,
+          "sr300": 0.48,
+          "sr600": 37.14,
+          "at300": 0.02,
+          "at600": 8.82,
+          "spl_t": 14.7,
+          "at_legacy360": 0.52,
+          "tts": 1314.2,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.02,
+            "360": 0.45,
+            "480": 3.19,
+            "600": 8.82,
+            "900": 19.9,
+            "1200": 26.37
+          }
+        },
+        "cond_ood_given_dev_pass": 72.6,
+        "n_dev_pass_tasks": 14,
+        "cond_ood_given_dev_fail": 22.9,
+        "n_dev_fail_tasks": 16,
+        "delta_rsi": 21.67
+      },
+      "seek": {
+        "subsets_sr": {
+          "Dev": 20.0,
+          "G-Scene": 13.33,
+          "G-Obj": 6.67,
+          "G-Task": 6.67,
+          "G-Instr": 30.0,
+          "G-Emb": 16.67,
+          "G-All": 3.33
+        },
+        "dev_sr": 20.0,
+        "ood_macro": 12.78,
+        "ood_score": 23.8,
+        "gap": 7.22,
+        "retention": 63.9,
+        "single_ood_sr": 11.11,
+        "dual_ood_sr": 14.44,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 23,
+          "sr": 12.78,
+          "score": 23.8,
+          "avg_wall": 620.1,
+          "s_per_step": 18.13,
+          "sr240": 0.0,
+          "sr300": 1.67,
+          "sr600": 7.22,
+          "at300": 0.17,
+          "at600": 2.21,
+          "spl_t": 4.15,
+          "at_legacy360": 0.55,
+          "tts": 4852.7,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.17,
+            "360": 0.48,
+            "480": 1.23,
+            "600": 2.21,
+            "900": 4.95,
+            "1200": 6.9
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 29,
+          "sr": 13.81,
+          "score": 25.19,
+          "avg_wall": 606.6,
+          "s_per_step": 17.83,
+          "sr240": 0.95,
+          "sr300": 2.86,
+          "sr600": 8.1,
+          "at300": 0.44,
+          "at600": 2.96,
+          "spl_t": 4.94,
+          "at_legacy360": 1.05,
+          "tts": 4392.8,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.06,
+            "300": 0.44,
+            "360": 0.92,
+            "480": 1.91,
+            "600": 2.96,
+            "900": 5.62,
+            "1200": 7.63
+          }
+        },
+        "cond_ood_given_dev_pass": 22.2,
+        "n_dev_pass_tasks": 6,
+        "cond_ood_given_dev_fail": 10.4,
+        "n_dev_fail_tasks": 24,
+        "delta_rsi": -11.66
+      }
+    },
+    "bootstrap_ci": {
+      "zero_shot": {
+        "ood_macro": {
+          "mean": 24.44,
+          "ci95": [
+            15.0,
+            34.44
+          ]
+        },
+        "at600_all210": {
+          "mean": 6.83,
+          "ci95": [
+            3.4,
+            11.07
+          ]
+        },
+        "at600_ood180": {
+          "mean": 6.51,
+          "ci95": [
+            3.19,
+            10.63
+          ]
+        }
+      },
+      "rpent": {
+        "ood_macro": {
+          "mean": 41.11,
+          "ci95": [
+            30.0,
+            51.11
+          ]
+        },
+        "at600_all210": {
+          "mean": 16.15,
+          "ci95": [
+            10.55,
+            21.73
+          ]
+        },
+        "at600_ood180": {
+          "mean": 15.44,
+          "ci95": [
+            10.22,
+            20.74
+          ]
+        }
+      },
+      "enpire": {
+        "ood_macro": {
+          "mean": 48.33,
+          "ci95": [
+            36.67,
+            59.44
+          ]
+        },
+        "at600_all210": {
+          "mean": 20.25,
+          "ci95": [
+            13.75,
+            26.93
+          ]
+        },
+        "at600_ood180": {
+          "mean": 19.76,
+          "ci95": [
+            13.24,
+            26.46
+          ]
+        }
+      },
+      "aspire": {
+        "ood_macro": {
+          "mean": 18.33,
+          "ci95": [
+            10.0,
+            26.67
+          ]
+        },
+        "at600_all210": {
+          "mean": 9.31,
+          "ci95": [
+            4.44,
+            14.79
+          ]
+        },
+        "at600_ood180": {
+          "mean": 8.47,
+          "ci95": [
+            4.14,
+            13.39
+          ]
+        }
+      },
+      "embodiedevo": {
+        "ood_macro": {
+          "mean": 43.33,
+          "ci95": [
+            33.89,
+            52.78
+          ]
+        },
+        "at600_all210": {
+          "mean": 19.23,
+          "ci95": [
+            13.48,
+            25.52
+          ]
+        },
+        "at600_ood180": {
+          "mean": 17.64,
+          "ci95": [
+            12.18,
+            23.7
+          ]
+        }
+      },
+      "roborsi": {
+        "ood_macro": {
+          "mean": 46.11,
+          "ci95": [
+            33.89,
+            57.78
+          ]
+        },
+        "at600_all210": {
+          "mean": 8.82,
+          "ci95": [
+            5.53,
+            12.46
+          ]
+        },
+        "at600_ood180": {
+          "mean": 8.54,
+          "ci95": [
+            5.33,
+            12.06
+          ]
+        }
+      },
+      "seek": {
+        "ood_macro": {
+          "mean": 12.78,
+          "ci95": [
+            7.22,
+            18.89
+          ]
+        },
+        "at600_all210": {
+          "mean": 2.96,
+          "ci95": [
+            1.08,
+            5.33
+          ]
+        },
+        "at600_ood180": {
+          "mean": 2.21,
+          "ci95": [
+            0.75,
+            4.14
+          ]
+        }
+      }
+    },
+    "pairwise_bootstrap": {
+      "embodiedevo_vs_rpent": {
+        "ood_macro": {
+          "mean_diff": 2.22,
+          "ci95": [
+            -7.78,
+            12.22
+          ],
+          "p_boot": 0.6722
+        },
+        "at600_all210": {
+          "mean_diff": 3.09,
+          "ci95": [
+            -2.44,
+            8.79
+          ],
+          "p_boot": 0.276
+        }
+      },
+      "embodiedevo_vs_enpire": {
+        "ood_macro": {
+          "mean_diff": -5.0,
+          "ci95": [
+            -13.89,
+            4.44
+          ],
+          "p_boot": 0.2842
+        },
+        "at600_all210": {
+          "mean_diff": -1.02,
+          "ci95": [
+            -6.14,
+            3.67
+          ],
+          "p_boot": 0.707
+        }
+      },
+      "rpent_vs_enpire": {
+        "ood_macro": {
+          "mean_diff": -7.22,
+          "ci95": [
+            -17.78,
+            3.33
+          ],
+          "p_boot": 0.2012
+        },
+        "at600_all210": {
+          "mean_diff": -4.11,
+          "ci95": [
+            -9.78,
+            1.37
+          ],
+          "p_boot": 0.1518
+        }
+      },
+      "enpire_vs_roborsi": {
+        "ood_macro": {
+          "mean_diff": 2.22,
+          "ci95": [
+            -7.22,
+            11.67
+          ],
+          "p_boot": 0.6326
+        },
+        "at600_all210": {
+          "mean_diff": 11.44,
+          "ci95": [
+            6.51,
+            16.27
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "embodiedevo_vs_roborsi": {
+        "ood_macro": {
+          "mean_diff": -2.78,
+          "ci95": [
+            -12.22,
+            6.67
+          ],
+          "p_boot": 0.6158
+        },
+        "at600_all210": {
+          "mean_diff": 10.42,
+          "ci95": [
+            5.71,
+            15.2
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "rpent_vs_roborsi": {
+        "ood_macro": {
+          "mean_diff": -5.0,
+          "ci95": [
+            -16.11,
+            6.67
+          ],
+          "p_boot": 0.4084
+        },
+        "at600_all210": {
+          "mean_diff": 7.33,
+          "ci95": [
+            2.83,
+            11.84
+          ],
+          "p_boot": 0.001
+        }
+      },
+      "embodiedevo_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 18.89,
+          "ci95": [
+            10.0,
+            27.78
+          ],
+          "p_boot": 0.0
+        },
+        "at600_all210": {
+          "mean_diff": 12.41,
+          "ci95": [
+            7.6,
+            17.9
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "rpent_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 16.67,
+          "ci95": [
+            4.44,
+            28.89
+          ],
+          "p_boot": 0.01
+        },
+        "at600_all210": {
+          "mean_diff": 9.32,
+          "ci95": [
+            3.33,
+            15.31
+          ],
+          "p_boot": 0.003
+        }
+      },
+      "enpire_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 23.89,
+          "ci95": [
+            12.78,
+            34.44
+          ],
+          "p_boot": 0.0
+        },
+        "at600_all210": {
+          "mean_diff": 13.43,
+          "ci95": [
+            7.92,
+            19.26
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "roborsi_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 21.67,
+          "ci95": [
+            10.56,
+            32.78
+          ],
+          "p_boot": 0.0002
+        },
+        "at600_all210": {
+          "mean_diff": 1.99,
+          "ci95": [
+            -1.49,
+            5.63
+          ],
+          "p_boot": 0.2646
+        }
+      },
+      "aspire_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": -6.11,
+          "ci95": [
+            -13.89,
+            1.11
+          ],
+          "p_boot": 0.0812
+        },
+        "at600_all210": {
+          "mean_diff": 2.49,
+          "ci95": [
+            -0.51,
+            5.75
+          ],
+          "p_boot": 0.1204
+        }
+      },
+      "seek_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": -11.67,
+          "ci95": [
+            -20.56,
+            -3.33
+          ],
+          "p_boot": 0.006
+        },
+        "at600_all210": {
+          "mean_diff": -3.87,
+          "ci95": [
+            -7.52,
+            -0.68
+          ],
+          "p_boot": 0.0168
+        }
+      }
+    },
+    "stage1_curves": {
+      "rpent": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "enpire": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "aspire": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "embodiedevo": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "roborsi": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "seek": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      }
+    }
+  },
+  "astra": {
+    "missing_cells": [],
+    "fp_audit": {
+      "total_rows": 1470,
+      "pass_rows": 674,
+      "scanned_pass": 674,
+      "missing_pass_json": 0,
+      "no_monitor": 0,
+      "suspicious_pass": 0,
+      "total_overrides": 41,
+      "by_fw_overrides": {
+        "zero_shot": 10,
+        "rpent": 5,
+        "enpire": 1,
+        "aspire": 5,
+        "embodiedevo": 8,
+        "roborsi": 4,
+        "seek": 8
+      },
+      "by_viol_type": {
+        "strict:gripper_not_clear_movable:D23_double_door_cabinet": 1,
+        "strict:gripper_inside_carcass:D23_double_door_cabinet": 1,
+        "strict:gripper_not_clear_movable:D26_bimanual_sleeve_slide": 6,
+        "strict:gripper_inside_carcass:D26_bimanual_sleeve_slide": 1,
+        "strict:D27_pack_item_crushed_or_flat:ic_z=0.0459": 1,
+        "strict:gripper_not_clear_movable:D27_bimanual_carton_unpack": 1,
+        "strict:fixture_yaw_spin:laptop_base:62.6deg>18.0deg": 1,
+        "strict:gripper_not_clear_movable:H26_trash_bin_dispose": 1,
+        "strict:gripper_not_clear_movable:H27_multi_drawer_sort": 2,
+        "strict:gripper_not_clear_movable:D3_spring_drawer": 2,
+        "strict:gripper_inside_carcass:D3_spring_drawer": 1,
+        "strict:D27_pack_item_crushed_or_flat:ic_z=0.0092": 2,
+        "strict:gripper_inside_carcass:D30_laptop_stabilize_open": 2,
+        "H28_lid_opened_without_unlatching": 5,
+        "ever_off_table": 1,
+        "strict:fixture_xy_drift:box_body:0.177m>0.085m": 1,
+        "strict:fixture_xy_drift:box_body:0.092m>0.085m": 1,
+        "strict:gripper_not_clear_movable:H21_breadbox_store": 2,
+        "strict:gripper_inside_carcass:H27_multi_drawer_sort": 1,
+        "strict:fixture_xy_drift:box_body:0.093m>0.085m": 1,
+        "strict:fixture_xy_drift:toolbox_base:0.166m>0.160m": 1,
+        "strict:fixture_yaw_spin:toolbox_base:33.1deg>24.0deg": 1,
+        "passive_knocked_over": 5,
+        "strict:fixture_yaw_spin:toolbox_base:34.1deg>24.0deg": 1,
+        "strict:fixture_yaw_spin:toolbox_base:34.2deg>24.0deg": 1,
+        "strict:fixture_xy_drift:toolbox_base:0.184m>0.160m": 1,
+        "strict:fixture_xy_drift:toolbox_base:0.456m>0.160m": 1,
+        "strict:fixture_yaw_spin:toolbox_base:47.0deg>24.0deg": 1,
+        "strict:fixture_xy_drift:toolbox_base:0.251m>0.160m": 1,
+        "strict:fixture_yaw_spin:toolbox_base:30.1deg>24.0deg": 1,
+        "strict:fixture_xy_drift:lamp_base:0.165m>0.085m": 1,
+        "strict:gripper_not_clear_movable:H01_lamp_on_book": 4,
+        "strict:fixture_xy_drift:box_body:0.151m>0.085m": 1,
+        "H28_clasp_never_unlatched": 1
+      },
+      "by_fw_viol": {
+        "zero_shot": {
+          "strict:gripper_not_clear_movable:D23_double_door_cabinet": 1,
+          "strict:gripper_inside_carcass:D23_double_door_cabinet": 1,
+          "strict:gripper_not_clear_movable:D26_bimanual_sleeve_slide": 4,
+          "strict:gripper_inside_carcass:D26_bimanual_sleeve_slide": 1,
+          "strict:D27_pack_item_crushed_or_flat:ic_z=0.0459": 1,
+          "strict:gripper_not_clear_movable:D27_bimanual_carton_unpack": 1,
+          "strict:fixture_yaw_spin:laptop_base:62.6deg>18.0deg": 1,
+          "strict:gripper_not_clear_movable:H26_trash_bin_dispose": 1,
+          "strict:gripper_not_clear_movable:H27_multi_drawer_sort": 1
+        },
+        "rpent": {
+          "strict:gripper_not_clear_movable:D3_spring_drawer": 2,
+          "strict:gripper_inside_carcass:D3_spring_drawer": 1,
+          "strict:D27_pack_item_crushed_or_flat:ic_z=0.0092": 1,
+          "strict:gripper_inside_carcass:D30_laptop_stabilize_open": 1,
+          "H28_lid_opened_without_unlatching": 1
+        },
+        "enpire": {
+          "ever_off_table": 1
+        },
+        "aspire": {
+          "strict:fixture_xy_drift:box_body:0.177m>0.085m": 1,
+          "strict:fixture_xy_drift:box_body:0.092m>0.085m": 1,
+          "strict:gripper_not_clear_movable:H21_breadbox_store": 1,
+          "strict:gripper_inside_carcass:H27_multi_drawer_sort": 1,
+          "strict:gripper_not_clear_movable:H27_multi_drawer_sort": 1,
+          "H28_lid_opened_without_unlatching": 1
+        },
+        "embodiedevo": {
+          "strict:fixture_xy_drift:box_body:0.093m>0.085m": 1,
+          "strict:D27_pack_item_crushed_or_flat:ic_z=0.0092": 1,
+          "strict:gripper_inside_carcass:D30_laptop_stabilize_open": 1,
+          "strict:fixture_xy_drift:toolbox_base:0.166m>0.160m": 1,
+          "strict:fixture_yaw_spin:toolbox_base:33.1deg>24.0deg": 1,
+          "passive_knocked_over": 4,
+          "strict:fixture_yaw_spin:toolbox_base:34.1deg>24.0deg": 1,
+          "strict:fixture_yaw_spin:toolbox_base:34.2deg>24.0deg": 1,
+          "strict:fixture_xy_drift:toolbox_base:0.184m>0.160m": 1,
+          "strict:fixture_xy_drift:toolbox_base:0.456m>0.160m": 1,
+          "strict:fixture_yaw_spin:toolbox_base:47.0deg>24.0deg": 1,
+          "strict:fixture_xy_drift:toolbox_base:0.251m>0.160m": 1,
+          "strict:fixture_yaw_spin:toolbox_base:30.1deg>24.0deg": 1
+        },
+        "roborsi": {
+          "strict:fixture_xy_drift:lamp_base:0.165m>0.085m": 1,
+          "strict:gripper_not_clear_movable:H01_lamp_on_book": 1,
+          "strict:fixture_xy_drift:box_body:0.151m>0.085m": 1,
+          "passive_knocked_over": 1,
+          "H28_lid_opened_without_unlatching": 1
+        },
+        "seek": {
+          "strict:gripper_not_clear_movable:H01_lamp_on_book": 3,
+          "strict:gripper_not_clear_movable:D26_bimanual_sleeve_slide": 2,
+          "strict:gripper_not_clear_movable:H21_breadbox_store": 1,
+          "H28_clasp_never_unlatched": 1,
+          "H28_lid_opened_without_unlatching": 2
+        }
+      },
+      "override_examples": [
+        {
+          "fw": "zero_shot",
+          "task": "D23_double_door_cabinet",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D23_double_door_cabinet",
+            "gripper_inside_carcass:D23_double_door_cabinet"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "gripper_inside_carcass:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Instr",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Emb",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D27_bimanual_carton_unpack",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D27_bimanual_carton_unpack",
+            "D27_pack_item_crushed_or_flat:ic_z=0.0459"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_yaw_spin:laptop_base:62.6deg>18.0deg"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "H26_trash_bin_dispose",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H26_trash_bin_dispose"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "zero_shot",
+          "task": "H27_multi_drawer_sort",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H27_multi_drawer_sort"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D3_spring_drawer",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D3_spring_drawer",
+          "sub": "G-Instr",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D3_spring_drawer",
+            "gripper_inside_carcass:D3_spring_drawer"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D27_bimanual_carton_unpack",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "D27_pack_item_crushed_or_flat:ic_z=0.0092"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "G-Emb",
+          "viols": [],
+          "sf": [
+            "gripper_inside_carcass:D30_laptop_stabilize_open"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "rpent",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "G-Instr",
+          "viols": [
+            "H28_lid_opened_without_unlatching: lid=33.2deg while max_lock=4.6deg at t=5028"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "enpire",
+          "task": "H11_shelf_book_insert",
+          "sub": "G-All",
+          "viols": [
+            "ever_off_table: item0: min_z=-0.060m at t=3228"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "aspire",
+          "task": "D3_spring_drawer",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:box_body:0.177m>0.085m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "aspire",
+          "task": "D3_spring_drawer",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:box_body:0.092m>0.085m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "aspire",
+          "task": "H21_breadbox_store",
+          "sub": "G-Instr",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H21_breadbox_store"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "aspire",
+          "task": "H27_multi_drawer_sort",
+          "sub": "G-Scene",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H27_multi_drawer_sort",
+            "gripper_inside_carcass:H27_multi_drawer_sort"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "aspire",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "Dev",
+          "viols": [
+            "H28_lid_opened_without_unlatching: lid=33.2deg while max_lock=0.8deg at t=7032"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D3_spring_drawer",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:box_body:0.093m>0.085m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D27_bimanual_carton_unpack",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "D27_pack_item_crushed_or_flat:ic_z=0.0092"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "D30_laptop_stabilize_open",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_inside_carcass:D30_laptop_stabilize_open"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "Dev",
+          "viols": [
+            "passive_knocked_over: toolbox_base: cos=0.634 < 0.65 at t=4584"
+          ],
+          "sf": [
+            "fixture_xy_drift:toolbox_base:0.166m>0.160m",
+            "fixture_yaw_spin:toolbox_base:33.1deg>24.0deg"
+          ],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "G-Obj",
+          "viols": [
+            "passive_knocked_over: toolbox_base: cos=0.629 < 0.65 at t=7584"
+          ],
+          "sf": [
+            "fixture_yaw_spin:toolbox_base:34.1deg>24.0deg"
+          ],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "G-Instr",
+          "viols": [
+            "passive_knocked_over: toolbox_base: cos=0.593 < 0.65 at t=4356"
+          ],
+          "sf": [
+            "fixture_xy_drift:toolbox_base:0.184m>0.160m",
+            "fixture_yaw_spin:toolbox_base:34.2deg>24.0deg"
+          ],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "G-Emb",
+          "viols": [
+            "passive_knocked_over: toolbox_base: cos=0.359 < 0.65 at t=2748"
+          ],
+          "sf": [
+            "fixture_xy_drift:toolbox_base:0.456m>0.160m",
+            "fixture_yaw_spin:toolbox_base:47.0deg>24.0deg"
+          ],
+          "score": 0.0
+        },
+        {
+          "fw": "embodiedevo",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:toolbox_base:0.251m>0.160m",
+            "fixture_yaw_spin:toolbox_base:30.1deg>24.0deg"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "H01_lamp_on_book",
+          "sub": "G-Obj",
+          "viols": [],
+          "sf": [
+            "fixture_xy_drift:lamp_base:0.165m>0.085m"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "H01_lamp_on_book",
+          "sub": "G-Emb",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H01_lamp_on_book"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "D3_spring_drawer",
+          "sub": "G-Task",
+          "viols": [
+            "passive_knocked_over: box_body: cos=0.727 < 0.75 at t=5304"
+          ],
+          "sf": [
+            "fixture_xy_drift:box_body:0.151m>0.085m"
+          ],
+          "score": 0.0
+        },
+        {
+          "fw": "roborsi",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "Dev",
+          "viols": [
+            "H28_lid_opened_without_unlatching: lid=33.5deg while max_lock=8.7deg at t=2616"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "seek",
+          "task": "H01_lamp_on_book",
+          "sub": "Dev",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H01_lamp_on_book"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H01_lamp_on_book",
+          "sub": "G-Task",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H01_lamp_on_book"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H01_lamp_on_book",
+          "sub": "G-Instr",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H01_lamp_on_book"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-Obj",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "D26_bimanual_sleeve_slide",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:D26_bimanual_sleeve_slide"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H21_breadbox_store",
+          "sub": "G-All",
+          "viols": [],
+          "sf": [
+            "gripper_not_clear_movable:H21_breadbox_store"
+          ],
+          "score": 50.0
+        },
+        {
+          "fw": "seek",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "Dev",
+          "viols": [
+            "H28_lid_opened_without_unlatching: lid=37.2deg while max_lock=7.6deg at t=2856",
+            "H28_clasp_never_unlatched: max_lock=7.6deg < 10.0deg"
+          ],
+          "sf": [],
+          "score": 0.0
+        },
+        {
+          "fw": "seek",
+          "task": "H28_toolbox_unlatch_open",
+          "sub": "G-Instr",
+          "viols": [
+            "H28_lid_opened_without_unlatching: lid=35.4deg while max_lock=9.0deg at t=3660"
+          ],
+          "sf": [],
+          "score": 0.0
+        }
+      ]
+    },
+    "summary": {
+      "zero_shot": {
+        "subsets_sr": {
+          "Dev": 13.33,
+          "G-Scene": 13.33,
+          "G-Obj": 13.33,
+          "G-Task": 20.0,
+          "G-Instr": 6.67,
+          "G-Emb": 10.0,
+          "G-All": 16.67
+        },
+        "dev_sr": 13.33,
+        "ood_macro": 13.33,
+        "ood_score": 21.29,
+        "gap": 0.0,
+        "retention": 100.0,
+        "single_ood_sr": 18.89,
+        "dual_ood_sr": 7.78,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 24,
+          "sr": 13.33,
+          "score": 21.29,
+          "avg_wall": 145.1,
+          "s_per_step": 4.74,
+          "sr240": 13.33,
+          "sr300": 13.33,
+          "sr600": 13.33,
+          "at300": 8.53,
+          "at600": 10.93,
+          "spl_t": 13.12,
+          "at_legacy360": 10.66,
+          "tts": 1088.4,
+          "horizons": {
+            "180": 5.44,
+            "240": 7.33,
+            "300": 8.53,
+            "360": 9.33,
+            "480": 10.33,
+            "600": 10.93,
+            "900": 11.73,
+            "1200": 12.13
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 28,
+          "sr": 13.33,
+          "score": 21.16,
+          "avg_wall": 148.3,
+          "s_per_step": 4.85,
+          "sr240": 13.33,
+          "sr300": 13.33,
+          "sr600": 13.33,
+          "at300": 8.39,
+          "at600": 10.86,
+          "spl_t": 13.02,
+          "at_legacy360": 10.53,
+          "tts": 1112.2,
+          "horizons": {
+            "180": 5.19,
+            "240": 7.16,
+            "300": 8.39,
+            "360": 9.21,
+            "480": 10.24,
+            "600": 10.86,
+            "900": 11.69,
+            "1200": 12.1
+          }
+        },
+        "cond_ood_given_dev_pass": 41.7,
+        "n_dev_pass_tasks": 4,
+        "cond_ood_given_dev_fail": 9.0,
+        "n_dev_fail_tasks": 26,
+        "delta_rsi": 0.0
+      },
+      "rpent": {
+        "subsets_sr": {
+          "Dev": 73.33,
+          "G-Scene": 80.0,
+          "G-Obj": 66.67,
+          "G-Task": 60.0,
+          "G-Instr": 66.67,
+          "G-Emb": 70.0,
+          "G-All": 60.0
+        },
+        "dev_sr": 73.33,
+        "ood_macro": 67.22,
+        "ood_score": 73.29,
+        "gap": 6.11,
+        "retention": 91.7,
+        "single_ood_sr": 65.56,
+        "dual_ood_sr": 68.89,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 121,
+          "sr": 67.22,
+          "score": 73.29,
+          "avg_wall": 196.1,
+          "s_per_step": 7.59,
+          "sr240": 57.78,
+          "sr300": 66.11,
+          "sr600": 67.22,
+          "at300": 26.4,
+          "at600": 46.52,
+          "spl_t": 55.14,
+          "at_legacy360": 37.74,
+          "tts": 291.7,
+          "horizons": {
+            "180": 7.16,
+            "240": 17.47,
+            "300": 26.4,
+            "360": 33.02,
+            "480": 41.38,
+            "600": 46.52,
+            "900": 53.42,
+            "1200": 56.87
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 143,
+          "sr": 68.1,
+          "score": 74.51,
+          "avg_wall": 192.7,
+          "s_per_step": 7.53,
+          "sr240": 60.0,
+          "sr300": 67.14,
+          "sr600": 68.1,
+          "at300": 27.83,
+          "at600": 47.71,
+          "spl_t": 56.9,
+          "at_legacy360": 39.29,
+          "tts": 283.0,
+          "horizons": {
+            "180": 8.1,
+            "240": 18.86,
+            "300": 27.83,
+            "360": 34.38,
+            "480": 42.64,
+            "600": 47.71,
+            "900": 54.5,
+            "1200": 57.9
+          }
+        },
+        "cond_ood_given_dev_pass": 77.3,
+        "n_dev_pass_tasks": 22,
+        "cond_ood_given_dev_fail": 39.6,
+        "n_dev_fail_tasks": 8,
+        "delta_rsi": 53.89
+      },
+      "enpire": {
+        "subsets_sr": {
+          "Dev": 63.33,
+          "G-Scene": 63.33,
+          "G-Obj": 50.0,
+          "G-Task": 53.33,
+          "G-Instr": 70.0,
+          "G-Emb": 63.33,
+          "G-All": 40.0
+        },
+        "dev_sr": 63.33,
+        "ood_macro": 56.67,
+        "ood_score": 62.28,
+        "gap": 6.66,
+        "retention": 89.5,
+        "single_ood_sr": 57.78,
+        "dual_ood_sr": 55.56,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 102,
+          "sr": 56.67,
+          "score": 62.28,
+          "avg_wall": 223.6,
+          "s_per_step": 8.73,
+          "sr240": 37.78,
+          "sr300": 53.89,
+          "sr600": 56.67,
+          "at300": 16.17,
+          "at600": 36.23,
+          "spl_t": 40.03,
+          "at_legacy360": 25.86,
+          "tts": 394.6,
+          "horizons": {
+            "180": 2.26,
+            "240": 8.31,
+            "300": 16.17,
+            "360": 22.62,
+            "480": 31.12,
+            "600": 36.23,
+            "900": 43.04,
+            "1200": 46.45
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 121,
+          "sr": 57.62,
+          "score": 63.32,
+          "avg_wall": 223.7,
+          "s_per_step": 8.78,
+          "sr240": 37.62,
+          "sr300": 53.81,
+          "sr600": 57.62,
+          "at300": 16.26,
+          "at600": 36.72,
+          "spl_t": 40.72,
+          "at_legacy360": 26.07,
+          "tts": 388.2,
+          "horizons": {
+            "180": 2.29,
+            "240": 8.52,
+            "300": 16.26,
+            "360": 22.81,
+            "480": 31.49,
+            "600": 36.72,
+            "900": 43.69,
+            "1200": 47.17
+          }
+        },
+        "cond_ood_given_dev_pass": 72.8,
+        "n_dev_pass_tasks": 19,
+        "cond_ood_given_dev_fail": 28.8,
+        "n_dev_fail_tasks": 11,
+        "delta_rsi": 43.34
+      },
+      "aspire": {
+        "subsets_sr": {
+          "Dev": 40.0,
+          "G-Scene": 43.33,
+          "G-Obj": 33.33,
+          "G-Task": 40.0,
+          "G-Instr": 46.67,
+          "G-Emb": 33.33,
+          "G-All": 26.67
+        },
+        "dev_sr": 40.0,
+        "ood_macro": 37.22,
+        "ood_score": 44.3,
+        "gap": 2.78,
+        "retention": 93.1,
+        "single_ood_sr": 42.22,
+        "dual_ood_sr": 32.22,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 67,
+          "sr": 37.22,
+          "score": 44.3,
+          "avg_wall": 283.4,
+          "s_per_step": 8.9,
+          "sr240": 16.67,
+          "sr300": 28.89,
+          "sr600": 37.22,
+          "at300": 7.6,
+          "at600": 21.55,
+          "spl_t": 23.02,
+          "at_legacy360": 13.39,
+          "tts": 761.3,
+          "horizons": {
+            "180": 0.74,
+            "240": 3.69,
+            "300": 7.6,
+            "360": 11.72,
+            "480": 17.65,
+            "600": 21.55,
+            "900": 26.78,
+            "1200": 29.39
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 79,
+          "sr": 37.62,
+          "score": 45.32,
+          "avg_wall": 278.5,
+          "s_per_step": 8.77,
+          "sr240": 18.1,
+          "sr300": 30.0,
+          "sr600": 37.62,
+          "at300": 7.84,
+          "at600": 21.98,
+          "spl_t": 23.52,
+          "at_legacy360": 13.8,
+          "tts": 740.4,
+          "horizons": {
+            "180": 0.73,
+            "240": 3.67,
+            "300": 7.84,
+            "360": 12.08,
+            "480": 18.08,
+            "600": 21.98,
+            "900": 27.19,
+            "1200": 29.8
+          }
+        },
+        "cond_ood_given_dev_pass": 50.0,
+        "n_dev_pass_tasks": 12,
+        "cond_ood_given_dev_fail": 28.7,
+        "n_dev_fail_tasks": 18,
+        "delta_rsi": 23.89
+      },
+      "embodiedevo": {
+        "subsets_sr": {
+          "Dev": 76.67,
+          "G-Scene": 83.33,
+          "G-Obj": 63.33,
+          "G-Task": 56.67,
+          "G-Instr": 76.67,
+          "G-Emb": 73.33,
+          "G-All": 60.0
+        },
+        "dev_sr": 76.67,
+        "ood_macro": 68.89,
+        "ood_score": 76.57,
+        "gap": 7.78,
+        "retention": 89.9,
+        "single_ood_sr": 58.89,
+        "dual_ood_sr": 78.89,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 124,
+          "sr": 68.89,
+          "score": 76.57,
+          "avg_wall": 258.4,
+          "s_per_step": 9.48,
+          "sr240": 44.44,
+          "sr300": 58.33,
+          "sr600": 68.89,
+          "at300": 18.02,
+          "at600": 42.25,
+          "spl_t": 48.4,
+          "at_legacy360": 28.89,
+          "tts": 375.1,
+          "horizons": {
+            "180": 2.56,
+            "240": 9.64,
+            "300": 18.02,
+            "360": 25.27,
+            "480": 35.66,
+            "600": 42.25,
+            "900": 51.13,
+            "1200": 55.57
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 147,
+          "sr": 70.0,
+          "score": 77.3,
+          "avg_wall": 255.5,
+          "s_per_step": 9.42,
+          "sr240": 45.71,
+          "sr300": 60.0,
+          "sr600": 70.0,
+          "at300": 18.6,
+          "at600": 43.12,
+          "spl_t": 49.27,
+          "at_legacy360": 29.74,
+          "tts": 365.0,
+          "horizons": {
+            "180": 2.45,
+            "240": 9.87,
+            "300": 18.6,
+            "360": 26.02,
+            "480": 36.45,
+            "600": 43.12,
+            "900": 52.08,
+            "1200": 56.56
+          }
+        },
+        "cond_ood_given_dev_pass": 76.1,
+        "n_dev_pass_tasks": 23,
+        "cond_ood_given_dev_fail": 45.2,
+        "n_dev_fail_tasks": 7,
+        "delta_rsi": 55.56
+      },
+      "roborsi": {
+        "subsets_sr": {
+          "Dev": 63.33,
+          "G-Scene": 63.33,
+          "G-Obj": 43.33,
+          "G-Task": 40.0,
+          "G-Instr": 60.0,
+          "G-Emb": 56.67,
+          "G-All": 36.67
+        },
+        "dev_sr": 63.33,
+        "ood_macro": 50.0,
+        "ood_score": 57.41,
+        "gap": 13.33,
+        "retention": 78.9,
+        "single_ood_sr": 37.78,
+        "dual_ood_sr": 62.22,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 90,
+          "sr": 50.0,
+          "score": 57.41,
+          "avg_wall": 613.4,
+          "s_per_step": 23.77,
+          "sr240": 0.0,
+          "sr300": 0.56,
+          "sr600": 31.11,
+          "at300": 0.05,
+          "at600": 8.47,
+          "spl_t": 16.11,
+          "at_legacy360": 1.46,
+          "tts": 1226.8,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.05,
+            "360": 1.28,
+            "480": 4.56,
+            "600": 8.47,
+            "900": 20.07,
+            "1200": 27.47
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 109,
+          "sr": 51.9,
+          "score": 59.22,
+          "avg_wall": 609.9,
+          "s_per_step": 23.75,
+          "sr240": 0.0,
+          "sr300": 1.9,
+          "sr600": 32.38,
+          "at300": 0.07,
+          "at600": 8.76,
+          "spl_t": 16.8,
+          "at_legacy360": 1.67,
+          "tts": 1175.1,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.07,
+            "360": 1.46,
+            "480": 4.87,
+            "600": 8.76,
+            "900": 20.75,
+            "1200": 28.47
+          }
+        },
+        "cond_ood_given_dev_pass": 64.9,
+        "n_dev_pass_tasks": 19,
+        "cond_ood_given_dev_fail": 24.2,
+        "n_dev_fail_tasks": 11,
+        "delta_rsi": 36.67
+      },
+      "seek": {
+        "subsets_sr": {
+          "Dev": 33.33,
+          "G-Scene": 20.0,
+          "G-Obj": 16.67,
+          "G-Task": 23.33,
+          "G-Instr": 36.67,
+          "G-Emb": 16.67,
+          "G-All": 10.0
+        },
+        "dev_sr": 33.33,
+        "ood_macro": 20.56,
+        "ood_score": 29.9,
+        "gap": 12.77,
+        "retention": 61.7,
+        "single_ood_sr": 31.11,
+        "dual_ood_sr": 10.0,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 37,
+          "sr": 20.56,
+          "score": 29.9,
+          "avg_wall": 144.4,
+          "s_per_step": 4.34,
+          "sr240": 18.89,
+          "sr300": 19.44,
+          "sr600": 20.56,
+          "at300": 11.36,
+          "at600": 15.81,
+          "spl_t": 18.35,
+          "at_legacy360": 14.56,
+          "tts": 702.5,
+          "horizons": {
+            "180": 6.4,
+            "240": 9.34,
+            "300": 11.36,
+            "360": 12.74,
+            "480": 14.63,
+            "600": 15.81,
+            "900": 17.39,
+            "1200": 18.18
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 47,
+          "sr": 22.38,
+          "score": 31.76,
+          "avg_wall": 137.5,
+          "s_per_step": 4.13,
+          "sr240": 20.95,
+          "sr300": 21.43,
+          "sr600": 22.38,
+          "at300": 13.21,
+          "at600": 17.68,
+          "spl_t": 20.48,
+          "at_legacy360": 16.7,
+          "tts": 614.2,
+          "horizons": {
+            "180": 8.11,
+            "240": 11.17,
+            "300": 13.21,
+            "360": 14.61,
+            "480": 16.5,
+            "600": 17.68,
+            "900": 19.24,
+            "1200": 20.03
+          }
+        },
+        "cond_ood_given_dev_pass": 43.3,
+        "n_dev_pass_tasks": 10,
+        "cond_ood_given_dev_fail": 9.2,
+        "n_dev_fail_tasks": 20,
+        "delta_rsi": 7.23
+      }
+    },
+    "bootstrap_ci": {
+      "zero_shot": {
+        "ood_macro": {
+          "mean": 13.33,
+          "ci95": [
+            6.67,
+            21.11
+          ]
+        },
+        "at600_all210": {
+          "mean": 10.86,
+          "ci95": [
+            5.46,
+            17.44
+          ]
+        },
+        "at600_ood180": {
+          "mean": 10.93,
+          "ci95": [
+            5.48,
+            17.36
+          ]
+        }
+      },
+      "rpent": {
+        "ood_macro": {
+          "mean": 67.22,
+          "ci95": [
+            57.22,
+            76.67
+          ]
+        },
+        "at600_all210": {
+          "mean": 47.71,
+          "ci95": [
+            40.2,
+            54.81
+          ]
+        },
+        "at600_ood180": {
+          "mean": 46.52,
+          "ci95": [
+            39.14,
+            53.4
+          ]
+        }
+      },
+      "enpire": {
+        "ood_macro": {
+          "mean": 56.67,
+          "ci95": [
+            43.89,
+            68.33
+          ]
+        },
+        "at600_all210": {
+          "mean": 36.72,
+          "ci95": [
+            28.21,
+            44.61
+          ]
+        },
+        "at600_ood180": {
+          "mean": 36.23,
+          "ci95": [
+            27.7,
+            44.1
+          ]
+        }
+      },
+      "aspire": {
+        "ood_macro": {
+          "mean": 37.22,
+          "ci95": [
+            26.67,
+            47.78
+          ]
+        },
+        "at600_all210": {
+          "mean": 21.98,
+          "ci95": [
+            15.71,
+            28.22
+          ]
+        },
+        "at600_ood180": {
+          "mean": 21.55,
+          "ci95": [
+            15.18,
+            28.08
+          ]
+        }
+      },
+      "embodiedevo": {
+        "ood_macro": {
+          "mean": 68.89,
+          "ci95": [
+            58.33,
+            78.89
+          ]
+        },
+        "at600_all210": {
+          "mean": 43.12,
+          "ci95": [
+            36.34,
+            49.6
+          ]
+        },
+        "at600_ood180": {
+          "mean": 42.25,
+          "ci95": [
+            35.46,
+            48.8
+          ]
+        }
+      },
+      "roborsi": {
+        "ood_macro": {
+          "mean": 50.0,
+          "ci95": [
+            37.22,
+            61.67
+          ]
+        },
+        "at600_all210": {
+          "mean": 8.76,
+          "ci95": [
+            4.67,
+            13.43
+          ]
+        },
+        "at600_ood180": {
+          "mean": 8.47,
+          "ci95": [
+            4.52,
+            12.99
+          ]
+        }
+      },
+      "seek": {
+        "ood_macro": {
+          "mean": 20.56,
+          "ci95": [
+            12.22,
+            29.44
+          ]
+        },
+        "at600_all210": {
+          "mean": 17.68,
+          "ci95": [
+            10.48,
+            25.21
+          ]
+        },
+        "at600_ood180": {
+          "mean": 15.81,
+          "ci95": [
+            9.27,
+            22.82
+          ]
+        }
+      }
+    },
+    "pairwise_bootstrap": {
+      "embodiedevo_vs_rpent": {
+        "ood_macro": {
+          "mean_diff": 1.67,
+          "ci95": [
+            -6.67,
+            10.56
+          ],
+          "p_boot": 0.739
+        },
+        "at600_all210": {
+          "mean_diff": -4.59,
+          "ci95": [
+            -9.64,
+            0.87
+          ],
+          "p_boot": 0.0946
+        }
+      },
+      "embodiedevo_vs_enpire": {
+        "ood_macro": {
+          "mean_diff": 12.22,
+          "ci95": [
+            1.11,
+            24.44
+          ],
+          "p_boot": 0.0312
+        },
+        "at600_all210": {
+          "mean_diff": 6.4,
+          "ci95": [
+            0.06,
+            13.6
+          ],
+          "p_boot": 0.0474
+        }
+      },
+      "rpent_vs_enpire": {
+        "ood_macro": {
+          "mean_diff": 10.56,
+          "ci95": [
+            2.78,
+            18.89
+          ],
+          "p_boot": 0.0068
+        },
+        "at600_all210": {
+          "mean_diff": 10.99,
+          "ci95": [
+            6.45,
+            16.0
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "enpire_vs_roborsi": {
+        "ood_macro": {
+          "mean_diff": 6.67,
+          "ci95": [
+            -4.44,
+            17.78
+          ],
+          "p_boot": 0.2574
+        },
+        "at600_all210": {
+          "mean_diff": 27.96,
+          "ci95": [
+            20.76,
+            34.87
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "embodiedevo_vs_roborsi": {
+        "ood_macro": {
+          "mean_diff": 18.89,
+          "ci95": [
+            7.22,
+            30.56
+          ],
+          "p_boot": 0.0012
+        },
+        "at600_all210": {
+          "mean_diff": 34.35,
+          "ci95": [
+            27.49,
+            40.71
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "rpent_vs_roborsi": {
+        "ood_macro": {
+          "mean_diff": 17.22,
+          "ci95": [
+            6.67,
+            28.33
+          ],
+          "p_boot": 0.0008
+        },
+        "at600_all210": {
+          "mean_diff": 38.94,
+          "ci95": [
+            32.0,
+            45.66
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "embodiedevo_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 55.56,
+          "ci95": [
+            43.33,
+            66.67
+          ],
+          "p_boot": 0.0
+        },
+        "at600_all210": {
+          "mean_diff": 32.25,
+          "ci95": [
+            24.32,
+            39.54
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "rpent_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 53.89,
+          "ci95": [
+            43.89,
+            63.33
+          ],
+          "p_boot": 0.0
+        },
+        "at600_all210": {
+          "mean_diff": 36.85,
+          "ci95": [
+            29.47,
+            43.82
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "enpire_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 43.33,
+          "ci95": [
+            31.67,
+            54.44
+          ],
+          "p_boot": 0.0
+        },
+        "at600_all210": {
+          "mean_diff": 25.86,
+          "ci95": [
+            18.18,
+            33.38
+          ],
+          "p_boot": 0.0
+        }
+      },
+      "roborsi_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 36.67,
+          "ci95": [
+            24.44,
+            48.89
+          ],
+          "p_boot": 0.0
+        },
+        "at600_all210": {
+          "mean_diff": -2.1,
+          "ci95": [
+            -9.68,
+            4.74
+          ],
+          "p_boot": 0.5986
+        }
+      },
+      "aspire_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 23.89,
+          "ci95": [
+            14.44,
+            33.33
+          ],
+          "p_boot": 0.0
+        },
+        "at600_all210": {
+          "mean_diff": 11.12,
+          "ci95": [
+            4.21,
+            17.75
+          ],
+          "p_boot": 0.0016
+        }
+      },
+      "seek_vs_zero_shot": {
+        "ood_macro": {
+          "mean_diff": 7.22,
+          "ci95": [
+            0.56,
+            14.44
+          ],
+          "p_boot": 0.0458
+        },
+        "at600_all210": {
+          "mean_diff": 6.81,
+          "ci95": [
+            0.87,
+            12.87
+          ],
+          "p_boot": 0.0242
+        }
+      }
+    },
+    "stage1_curves": {
+      "rpent": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "enpire": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "aspire": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "embodiedevo": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "roborsi": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      },
+      "seek": {
+        "n_tasks_parsed": 0,
+        "cum_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ep_pass_at_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_s1_wall_s": null
+      }
+    }
+  },
+  "luna": {
+    "missing_cells": [],
+    "fp_audit": {
+      "total_rows": 1470,
+      "pass_rows": 13,
+      "scanned_pass": 13,
+      "missing_pass_json": 0,
+      "no_monitor": 13,
+      "suspicious_pass": 0,
+      "total_overrides": 0,
+      "by_fw_overrides": {},
+      "by_viol_type": {},
+      "by_fw_viol": {},
+      "override_examples": []
+    },
+    "summary": {
+      "zero_shot": {
+        "subsets_sr": {
+          "Dev": 0.0,
+          "G-Scene": 0.0,
+          "G-Obj": 0.0,
+          "G-Task": 3.33,
+          "G-Instr": 0.0,
+          "G-Emb": 6.67,
+          "G-All": 0.0
+        },
+        "dev_sr": 0.0,
+        "ood_macro": 1.67,
+        "ood_score": 3.52,
+        "gap": -1.67,
+        "retention": null,
+        "single_ood_sr": 1.11,
+        "dual_ood_sr": 2.22,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 3,
+          "sr": 1.67,
+          "score": 3.52,
+          "avg_wall": 259.0,
+          "s_per_step": 7.77,
+          "sr240": 1.11,
+          "sr300": 1.67,
+          "sr600": 1.67,
+          "at300": 0.72,
+          "at600": 1.19,
+          "spl_t": 1.43,
+          "at_legacy360": 1.0,
+          "tts": 15539.0,
+          "horizons": {
+            "180": 0.34,
+            "240": 0.53,
+            "300": 0.72,
+            "360": 0.88,
+            "480": 1.08,
+            "600": 1.19,
+            "900": 1.35,
+            "1200": 1.43
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 3,
+          "sr": 1.43,
+          "score": 3.3,
+          "avg_wall": 264.4,
+          "s_per_step": 7.91,
+          "sr240": 0.95,
+          "sr300": 1.43,
+          "sr600": 1.43,
+          "at300": 0.62,
+          "at600": 1.02,
+          "spl_t": 1.23,
+          "at_legacy360": 0.86,
+          "tts": 18505.3,
+          "horizons": {
+            "180": 0.29,
+            "240": 0.46,
+            "300": 0.62,
+            "360": 0.75,
+            "480": 0.92,
+            "600": 1.02,
+            "900": 1.16,
+            "1200": 1.23
+          }
+        },
+        "cond_ood_given_dev_pass": null,
+        "n_dev_pass_tasks": 0,
+        "cond_ood_given_dev_fail": 1.7,
+        "n_dev_fail_tasks": 30,
+        "delta_rsi": 0.0
+      },
+      "rpent": {
+        "subsets_sr": {
+          "Dev": 3.33,
+          "G-Scene": 0.0,
+          "G-Obj": 0.0,
+          "G-Task": 3.33,
+          "G-Instr": 0.0,
+          "G-Emb": 0.0,
+          "G-All": 0.0
+        },
+        "dev_sr": 3.33,
+        "ood_macro": 0.56,
+        "ood_score": 1.72,
+        "gap": 2.77,
+        "retention": 16.7,
+        "single_ood_sr": 1.11,
+        "dual_ood_sr": 0.0,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 1,
+          "sr": 0.56,
+          "score": 1.72,
+          "avg_wall": 346.5,
+          "s_per_step": 23.17,
+          "sr240": 0.56,
+          "sr300": 0.56,
+          "sr600": 0.56,
+          "at300": 0.33,
+          "at600": 0.44,
+          "spl_t": 0.54,
+          "at_legacy360": 0.42,
+          "tts": 62363.9,
+          "horizons": {
+            "180": 0.17,
+            "240": 0.27,
+            "300": 0.33,
+            "360": 0.37,
+            "480": 0.41,
+            "600": 0.44,
+            "900": 0.48,
+            "1200": 0.5
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 2,
+          "sr": 0.95,
+          "score": 2.29,
+          "avg_wall": 341.0,
+          "s_per_step": 22.65,
+          "sr240": 0.95,
+          "sr300": 0.95,
+          "sr600": 0.95,
+          "at300": 0.51,
+          "at600": 0.73,
+          "spl_t": 0.84,
+          "at_legacy360": 0.67,
+          "tts": 35800.5,
+          "horizons": {
+            "180": 0.22,
+            "240": 0.41,
+            "300": 0.51,
+            "360": 0.59,
+            "480": 0.68,
+            "600": 0.73,
+            "900": 0.81,
+            "1200": 0.84
+          }
+        },
+        "cond_ood_given_dev_pass": 0.0,
+        "n_dev_pass_tasks": 1,
+        "cond_ood_given_dev_fail": 0.6,
+        "n_dev_fail_tasks": 29,
+        "delta_rsi": -1.11
+      },
+      "enpire": {
+        "subsets_sr": {
+          "Dev": 0.0,
+          "G-Scene": 0.0,
+          "G-Obj": 0.0,
+          "G-Task": 0.0,
+          "G-Instr": 3.33,
+          "G-Emb": 0.0,
+          "G-All": 0.0
+        },
+        "dev_sr": 0.0,
+        "ood_macro": 0.56,
+        "ood_score": 2.43,
+        "gap": -0.56,
+        "retention": null,
+        "single_ood_sr": 0.0,
+        "dual_ood_sr": 1.11,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 1,
+          "sr": 0.56,
+          "score": 2.43,
+          "avg_wall": 159.6,
+          "s_per_step": 16.08,
+          "sr240": 0.0,
+          "sr300": 0.56,
+          "sr600": 0.56,
+          "at300": 0.09,
+          "at600": 0.32,
+          "spl_t": 0.4,
+          "at_legacy360": 0.19,
+          "tts": 28725.3,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.09,
+            "360": 0.17,
+            "480": 0.27,
+            "600": 0.32,
+            "900": 0.4,
+            "1200": 0.44
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 1,
+          "sr": 0.48,
+          "score": 2.27,
+          "avg_wall": 158.7,
+          "s_per_step": 16.2,
+          "sr240": 0.0,
+          "sr300": 0.48,
+          "sr600": 0.48,
+          "at300": 0.08,
+          "at600": 0.28,
+          "spl_t": 0.34,
+          "at_legacy360": 0.17,
+          "tts": 33336.6,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.08,
+            "360": 0.14,
+            "480": 0.23,
+            "600": 0.28,
+            "900": 0.34,
+            "1200": 0.38
+          }
+        },
+        "cond_ood_given_dev_pass": null,
+        "n_dev_pass_tasks": 0,
+        "cond_ood_given_dev_fail": 0.6,
+        "n_dev_fail_tasks": 30,
+        "delta_rsi": -1.11
+      },
+      "aspire": {
+        "subsets_sr": {
+          "Dev": 6.67,
+          "G-Scene": 0.0,
+          "G-Obj": 0.0,
+          "G-Task": 0.0,
+          "G-Instr": 0.0,
+          "G-Emb": 0.0,
+          "G-All": 0.0
+        },
+        "dev_sr": 6.67,
+        "ood_macro": 0.0,
+        "ood_score": 2.34,
+        "gap": 6.67,
+        "retention": 0.0,
+        "single_ood_sr": 0.0,
+        "dual_ood_sr": 0.0,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 0,
+          "sr": 0.0,
+          "score": 2.34,
+          "avg_wall": 320.0,
+          "s_per_step": 15.01,
+          "sr240": 0.0,
+          "sr300": 0.0,
+          "sr600": 0.0,
+          "at300": 0.0,
+          "at600": 0.0,
+          "spl_t": 0.0,
+          "at_legacy360": 0.0,
+          "tts": null,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.0,
+            "360": 0.0,
+            "480": 0.0,
+            "600": 0.0,
+            "900": 0.0,
+            "1200": 0.0
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 2,
+          "sr": 0.95,
+          "score": 3.04,
+          "avg_wall": 325.9,
+          "s_per_step": 15.39,
+          "sr240": 0.0,
+          "sr300": 0.0,
+          "sr600": 0.48,
+          "at300": 0.0,
+          "at600": 0.12,
+          "spl_t": 0.27,
+          "at_legacy360": 0.0,
+          "tts": 34217.7,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.0,
+            "360": 0.0,
+            "480": 0.03,
+            "600": 0.12,
+            "900": 0.39,
+            "1200": 0.53
+          }
+        },
+        "cond_ood_given_dev_pass": 0.0,
+        "n_dev_pass_tasks": 2,
+        "cond_ood_given_dev_fail": 0.0,
+        "n_dev_fail_tasks": 28,
+        "delta_rsi": -1.67
+      },
+      "embodiedevo": {
+        "subsets_sr": {
+          "Dev": 3.33,
+          "G-Scene": 3.33,
+          "G-Obj": 0.0,
+          "G-Task": 3.33,
+          "G-Instr": 0.0,
+          "G-Emb": 3.33,
+          "G-All": 3.33
+        },
+        "dev_sr": 3.33,
+        "ood_macro": 2.22,
+        "ood_score": 7.31,
+        "gap": 1.11,
+        "retention": 66.7,
+        "single_ood_sr": 2.22,
+        "dual_ood_sr": 2.22,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 4,
+          "sr": 2.22,
+          "score": 7.31,
+          "avg_wall": 440.5,
+          "s_per_step": 15.09,
+          "sr240": 0.0,
+          "sr300": 0.0,
+          "sr600": 2.22,
+          "at300": 0.0,
+          "at600": 0.67,
+          "spl_t": 0.83,
+          "at_legacy360": 0.08,
+          "tts": 19823.2,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.0,
+            "360": 0.07,
+            "480": 0.4,
+            "600": 0.67,
+            "900": 1.18,
+            "1200": 1.44
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 5,
+          "sr": 2.38,
+          "score": 7.4,
+          "avg_wall": 427.1,
+          "s_per_step": 14.84,
+          "sr240": 0.0,
+          "sr300": 0.0,
+          "sr600": 2.38,
+          "at300": 0.0,
+          "at600": 0.77,
+          "spl_t": 0.88,
+          "at_legacy360": 0.08,
+          "tts": 17936.5,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.0,
+            "360": 0.07,
+            "480": 0.47,
+            "600": 0.77,
+            "900": 1.3,
+            "1200": 1.57
+          }
+        },
+        "cond_ood_given_dev_pass": 0.0,
+        "n_dev_pass_tasks": 1,
+        "cond_ood_given_dev_fail": 2.3,
+        "n_dev_fail_tasks": 29,
+        "delta_rsi": 0.55
+      },
+      "roborsi": {
+        "subsets_sr": {
+          "Dev": 0.0,
+          "G-Scene": 0.0,
+          "G-Obj": 0.0,
+          "G-Task": 0.0,
+          "G-Instr": 0.0,
+          "G-Emb": 0.0,
+          "G-All": 0.0
+        },
+        "dev_sr": 0.0,
+        "ood_macro": 0.0,
+        "ood_score": 1.39,
+        "gap": 0.0,
+        "retention": null,
+        "single_ood_sr": 0.0,
+        "dual_ood_sr": 0.0,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 0,
+          "sr": 0.0,
+          "score": 1.39,
+          "avg_wall": 915.6,
+          "s_per_step": 44.53,
+          "sr240": 0.0,
+          "sr300": 0.0,
+          "sr600": 0.0,
+          "at300": 0.0,
+          "at600": 0.0,
+          "spl_t": 0.0,
+          "at_legacy360": 0.0,
+          "tts": null,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.0,
+            "360": 0.0,
+            "480": 0.0,
+            "600": 0.0,
+            "900": 0.0,
+            "1200": 0.0
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 0,
+          "sr": 0.0,
+          "score": 1.32,
+          "avg_wall": 914.0,
+          "s_per_step": 44.31,
+          "sr240": 0.0,
+          "sr300": 0.0,
+          "sr600": 0.0,
+          "at300": 0.0,
+          "at600": 0.0,
+          "spl_t": 0.0,
+          "at_legacy360": 0.0,
+          "tts": null,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.0,
+            "360": 0.0,
+            "480": 0.0,
+            "600": 0.0,
+            "900": 0.0,
+            "1200": 0.0
+          }
+        },
+        "cond_ood_given_dev_pass": null,
+        "n_dev_pass_tasks": 0,
+        "cond_ood_given_dev_fail": 0.0,
+        "n_dev_fail_tasks": 30,
+        "delta_rsi": -1.67
+      },
+      "seek": {
+        "subsets_sr": {
+          "Dev": 0.0,
+          "G-Scene": 0.0,
+          "G-Obj": 0.0,
+          "G-Task": 0.0,
+          "G-Instr": 0.0,
+          "G-Emb": 0.0,
+          "G-All": 0.0
+        },
+        "dev_sr": 0.0,
+        "ood_macro": 0.0,
+        "ood_score": 0.0,
+        "gap": 0.0,
+        "retention": null,
+        "single_ood_sr": 0.0,
+        "dual_ood_sr": 0.0,
+        "ood_180": {
+          "n": 180,
+          "n_ok": 0,
+          "sr": 0.0,
+          "score": 0.0,
+          "avg_wall": 676.0,
+          "s_per_step": 22.87,
+          "sr240": 0.0,
+          "sr300": 0.0,
+          "sr600": 0.0,
+          "at300": 0.0,
+          "at600": 0.0,
+          "spl_t": 0.0,
+          "at_legacy360": 0.0,
+          "tts": null,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.0,
+            "360": 0.0,
+            "480": 0.0,
+            "600": 0.0,
+            "900": 0.0,
+            "1200": 0.0
+          }
+        },
+        "all_210": {
+          "n": 210,
+          "n_ok": 0,
+          "sr": 0.0,
+          "score": 0.0,
+          "avg_wall": 683.2,
+          "s_per_step": 23.27,
+          "sr240": 0.0,
+          "sr300": 0.0,
+          "sr600": 0.0,
+          "at300": 0.0,
+          "at600": 0.0,
+          "spl_t": 0.0,
+          "at_legacy360": 0.0,
+          "tts": null,
+          "horizons": {
+            "180": 0.0,
+            "240": 0.0,
+            "300": 0.0,
+            "360": 0.0,
+            "480": 0.0,
+            "600": 0.0,
+            "900": 0.0,
+            "1200": 0.0
+          }
+        },
+        "cond_ood_given_dev_pass": null,
+        "n_dev_pass_tasks": 0,
+        "cond_ood_given_dev_fail": 0.0,
+        "n_dev_fail_tasks": 30,
+        "delta_rsi": -1.67
+      }
+    },
+    "bootstrap_ci": {},
+    "pairwise_bootstrap": {},
+    "stage1_curves": {}
+  },
+  "cross_backbone_corr": {
+    "ood_macro": {
+      "kendall_tau_b": 0.4286,
+      "spearman_rho": 0.6071
+    },
+    "at600_all210": {
+      "kendall_tau_b": 0.4286,
+      "spearman_rho": 0.7143
+    },
+    "at600_ood180": {
+      "kendall_tau_b": 0.3333,
+      "spearman_rho": 0.6071
+    }
+  }
+}

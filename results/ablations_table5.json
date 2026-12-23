@@ -1,0 +1,927 @@
+{
+  "tasks": [
+    "H03_unfold_basket",
+    "H26_trash_bin_dispose",
+    "H22_cutlery_align",
+    "D2_notebook_from_stack",
+    "D33_bimanual_sweep_dustpan",
+    "D25_bimanual_tray_carry"
+  ],
+  "baselines": {
+    "standard_ee": {
+      "n_eps": 42,
+      "dev_pass": 5,
+      "ood_pass": 22,
+      "dev_sr": 83.3,
+      "ood_sr": 61.1,
+      "gap": 22.2,
+      "at_ood_600": 40.9,
+      "at_all_600": 43.2,
+      "mean_wall_s": 237.8,
+      "mean_steps": 26.6,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 272.7
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 202.5
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 174.1
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 2,
+          "wall": 260.0
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 260.2
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 257.0
+        }
+      },
+      "ood_wilson95": [
+        44.9,
+        75.2
+      ]
+    },
+    "standard_rpent": {
+      "n_eps": 42,
+      "dev_pass": 3,
+      "ood_pass": 23,
+      "dev_sr": 50.0,
+      "ood_sr": 63.9,
+      "gap": -13.9,
+      "at_ood_600": 44.5,
+      "at_all_600": 43.6,
+      "mean_wall_s": 189.4,
+      "mean_steps": 25.0,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 4,
+          "wall": 192.9
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 180.4
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 112.0
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 195.1
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 200.9
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 0,
+          "ood": 3,
+          "wall": 254.8
+        }
+      },
+      "ood_wilson95": [
+        47.6,
+        77.5
+      ]
+    },
+    "zero_shot": {
+      "n_eps": 42,
+      "dev_pass": 1,
+      "ood_pass": 4,
+      "dev_sr": 16.7,
+      "ood_sr": 11.1,
+      "gap": 5.6,
+      "at_ood_600": 9.2,
+      "at_all_600": 9.6,
+      "mean_wall_s": 139.6,
+      "mean_steps": 31.5,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 153.1
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 1,
+          "wall": 144.1
+        },
+        "H22_cutlery_align": {
+          "dev": 0,
+          "ood": 3,
+          "wall": 105.3
+        },
+        "D2_notebook_from_stack": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 145.2
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 129.7
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 160.2
+        }
+      },
+      "ood_wilson95": [
+        4.4,
+        25.3
+      ]
+    }
+  },
+  "ablations": {
+    "k0_cold": {
+      "n_eps": 42,
+      "dev_pass": 2,
+      "ood_pass": 16,
+      "dev_sr": 33.3,
+      "ood_sr": 44.4,
+      "gap": -11.1,
+      "at_ood_600": 19.3,
+      "at_all_600": 19.3,
+      "mean_wall_s": 369.3,
+      "mean_steps": 26.4,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 335.6
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 371.6
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 282.1
+        },
+        "D2_notebook_from_stack": {
+          "dev": 0,
+          "ood": 1,
+          "wall": 453.9
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 0,
+          "ood": 1,
+          "wall": 324.1
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 0,
+          "ood": 1,
+          "wall": 448.4
+        }
+      },
+      "ood_wilson95": [
+        29.5,
+        60.4
+      ]
+    },
+    "k2_budget": {
+      "n_eps": 42,
+      "dev_pass": 3,
+      "ood_pass": 17,
+      "dev_sr": 50.0,
+      "ood_sr": 47.2,
+      "gap": 2.8,
+      "at_ood_600": 28.6,
+      "at_all_600": 28.9,
+      "mean_wall_s": 316.4,
+      "mean_steps": 25.1,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 3,
+          "wall": 393.0
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 202.5
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 190.5
+        },
+        "D2_notebook_from_stack": {
+          "dev": 0,
+          "ood": 1,
+          "wall": 399.8
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 388.0
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 324.5
+        }
+      },
+      "ood_wilson95": [
+        32.0,
+        63.0
+      ]
+    },
+    "k4_budget": {
+      "n_eps": 42,
+      "dev_pass": 4,
+      "ood_pass": 20,
+      "dev_sr": 66.7,
+      "ood_sr": 55.6,
+      "gap": 11.1,
+      "at_ood_600": 33.5,
+      "at_all_600": 34.7,
+      "mean_wall_s": 288.1,
+      "mean_steps": 26.4,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 301.7
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 202.5
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 174.1
+        },
+        "D2_notebook_from_stack": {
+          "dev": 0,
+          "ood": 1,
+          "wall": 331.9
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 347.7
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 370.8
+        }
+      },
+      "ood_wilson95": [
+        39.6,
+        70.5
+      ]
+    },
+    "k10_budget": {
+      "n_eps": 42,
+      "dev_pass": 4,
+      "ood_pass": 19,
+      "dev_sr": 66.7,
+      "ood_sr": 52.8,
+      "gap": 13.9,
+      "at_ood_600": 34.3,
+      "at_all_600": 35.3,
+      "mean_wall_s": 277.0,
+      "mean_steps": 26.6,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 298.4
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 202.5
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 174.1
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 2,
+          "wall": 342.9
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 260.2
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 383.6
+        }
+      },
+      "ood_wilson95": [
+        37.0,
+        68.0
+      ]
+    },
+    "privileged_depth_3d": {
+      "n_eps": 42,
+      "dev_pass": 4,
+      "ood_pass": 23,
+      "dev_sr": 66.7,
+      "ood_sr": 63.9,
+      "gap": 2.8,
+      "at_ood_600": 44.4,
+      "at_all_600": 44.8,
+      "mean_wall_s": 207.8,
+      "mean_steps": 26.4,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 4,
+          "wall": 209.1
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 145.8
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 118.5
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 254.6
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 224.0
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 295.1
+        }
+      },
+      "ood_wilson95": [
+        47.6,
+        77.5
+      ]
+    },
+    "zs_privileged_depth_3d": {
+      "n_eps": 42,
+      "dev_pass": 2,
+      "ood_pass": 7,
+      "dev_sr": 33.3,
+      "ood_sr": 19.4,
+      "gap": 13.9,
+      "at_ood_600": 16.9,
+      "at_all_600": 18.5,
+      "mean_wall_s": 106.9,
+      "mean_steps": 29.2,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 125.3
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 3,
+          "wall": 95.7
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 3,
+          "wall": 65.8
+        },
+        "D2_notebook_from_stack": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 108.2
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 106.9
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 0,
+          "ood": 1,
+          "wall": 139.4
+        }
+      },
+      "ood_wilson95": [
+        9.8,
+        35.0
+      ]
+    },
+    "unfrozen": {
+      "n_eps": 42,
+      "dev_pass": 6,
+      "ood_pass": 28,
+      "dev_sr": 100.0,
+      "ood_sr": 77.8,
+      "gap": 22.2,
+      "at_ood_600": 47.0,
+      "at_all_600": 48.3,
+      "mean_wall_s": 274.1,
+      "mean_steps": 26.5,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 1,
+          "ood": 3,
+          "wall": 311.9
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 275.2
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 218.7
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 213.0
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 287.1
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 338.4
+        }
+      },
+      "ood_wilson95": [
+        61.9,
+        88.3
+      ]
+    },
+    "retries_3x": {
+      "n_eps": 42,
+      "dev_pass": 6,
+      "ood_pass": 29,
+      "dev_sr": 100.0,
+      "ood_sr": 80.6,
+      "gap": 19.4,
+      "at_ood_600": 42.6,
+      "at_all_600": 44.7,
+      "mean_wall_s": 450.9,
+      "mean_steps": 26.7,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 1,
+          "ood": 3,
+          "wall": 696.3
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 274.9
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 255.5
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 563.4
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 536.7
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 378.5
+        }
+      },
+      "ood_wilson95": [
+        65.0,
+        90.2
+      ]
+    },
+    "test_reward": {
+      "n_eps": 42,
+      "dev_pass": 6,
+      "ood_pass": 21,
+      "dev_sr": 100.0,
+      "ood_sr": 58.3,
+      "gap": 41.7,
+      "at_ood_600": 33.9,
+      "at_all_600": 37.0,
+      "mean_wall_s": 323.7,
+      "mean_steps": 28.9,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 1,
+          "ood": 2,
+          "wall": 368.2
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 334.2
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 159.8
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 0,
+          "wall": 404.5
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 333.1
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 342.4
+        }
+      },
+      "ood_wilson95": [
+        42.2,
+        72.9
+      ]
+    },
+    "low_effort": {
+      "n_eps": 42,
+      "dev_pass": 5,
+      "ood_pass": 22,
+      "dev_sr": 83.3,
+      "ood_sr": 61.1,
+      "gap": 22.2,
+      "at_ood_600": 40.1,
+      "at_all_600": 42.1,
+      "mean_wall_s": 248.3,
+      "mean_steps": 27.3,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 239.4
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 275.1
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 144.3
+        },
+        "D2_notebook_from_stack": {
+          "dev": 0,
+          "ood": 1,
+          "wall": 284.9
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 1,
+          "ood": 3,
+          "wall": 303.6
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 242.8
+        }
+      },
+      "ood_wilson95": [
+        44.9,
+        75.2
+      ]
+    },
+    "high_effort": {
+      "n_eps": 42,
+      "dev_pass": 6,
+      "ood_pass": 25,
+      "dev_sr": 100.0,
+      "ood_sr": 69.4,
+      "gap": 30.6,
+      "at_ood_600": 26.6,
+      "at_all_600": 27.1,
+      "mean_wall_s": 440.3,
+      "mean_steps": 28.5,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 1,
+          "ood": 2,
+          "wall": 454.5
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 381.9
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 339.6
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 553.8
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 435.7
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 1,
+          "ood": 4,
+          "wall": 476.1
+        }
+      },
+      "ood_wilson95": [
+        53.1,
+        82.0
+      ]
+    },
+    "rpent_k0": {
+      "n_eps": 42,
+      "dev_pass": 1,
+      "ood_pass": 14,
+      "dev_sr": 16.7,
+      "ood_sr": 38.9,
+      "gap": -22.2,
+      "at_ood_600": 27.3,
+      "at_all_600": 25.1,
+      "mean_wall_s": 204.3,
+      "mean_steps": 26.1,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 232.6
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 186.5
+        },
+        "H22_cutlery_align": {
+          "dev": 0,
+          "ood": 4,
+          "wall": 189.7
+        },
+        "D2_notebook_from_stack": {
+          "dev": 0,
+          "ood": 0,
+          "wall": 189.6
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 178.7
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 248.7
+        }
+      },
+      "ood_wilson95": [
+        24.8,
+        55.1
+      ]
+    },
+    "rpent_retries_3x": {
+      "n_eps": 42,
+      "dev_pass": 4,
+      "ood_pass": 27,
+      "dev_sr": 66.7,
+      "ood_sr": 75.0,
+      "gap": -8.3,
+      "at_ood_600": 47.6,
+      "at_all_600": 46.2,
+      "mean_wall_s": 330.6,
+      "mean_steps": 24.9,
+      "per_task": {
+        "H03_unfold_basket": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 340.9
+        },
+        "H26_trash_bin_dispose": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 215.9
+        },
+        "H22_cutlery_align": {
+          "dev": 1,
+          "ood": 5,
+          "wall": 148.8
+        },
+        "D2_notebook_from_stack": {
+          "dev": 1,
+          "ood": 6,
+          "wall": 276.3
+        },
+        "D33_bimanual_sweep_dustpan": {
+          "dev": 0,
+          "ood": 2,
+          "wall": 440.2
+        },
+        "D25_bimanual_tray_carry": {
+          "dev": 0,
+          "ood": 3,
+          "wall": 561.7
+        }
+      },
+      "ood_wilson95": [
+        58.9,
+        86.2
+      ]
+    }
+  },
+  "audit": {
+    "k0_cold": {
+      "episodes": 42,
+      "passes": 18,
+      "ok_mon": 18,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "k2_budget": {
+      "episodes": 42,
+      "passes": 20,
+      "ok_mon": 20,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "k4_budget": {
+      "episodes": 42,
+      "passes": 24,
+      "ok_mon": 24,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "k10_budget": {
+      "episodes": 42,
+      "passes": 23,
+      "ok_mon": 23,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "privileged_depth_3d": {
+      "episodes": 42,
+      "passes": 27,
+      "ok_mon": 27,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "zs_privileged_depth_3d": {
+      "episodes": 42,
+      "passes": 9,
+      "ok_mon": 9,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "unfrozen": {
+      "episodes": 42,
+      "passes": 34,
+      "ok_mon": 34,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "retries_3x": {
+      "episodes": 42,
+      "passes": 35,
+      "ok_mon": 35,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "test_reward": {
+      "episodes": 42,
+      "passes": 27,
+      "ok_mon": 27,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 3
+    },
+    "low_effort": {
+      "episodes": 42,
+      "passes": 27,
+      "ok_mon": 27,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "high_effort": {
+      "episodes": 42,
+      "passes": 31,
+      "ok_mon": 31,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 1
+    },
+    "rpent_k0": {
+      "episodes": 42,
+      "passes": 15,
+      "ok_mon": 15,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 0
+    },
+    "rpent_retries_3x": {
+      "episodes": 42,
+      "passes": 31,
+      "ok_mon": 31,
+      "missing_json": 0,
+      "suspicious": 0,
+      "pm_fps_caught": 1
+    }
+  },
+  "audit_totals": {
+    "episodes": 546,
+    "passes": 321,
+    "ok_mon": 321,
+    "missing_json": 0,
+    "suspicious": 0,
+    "pm_fps_caught": 5,
+    "unfrozen_modified_episodes": 42,
+    "unfrozen_total_file_writes": 99,
+    "k10_actual_rollouts": {
+      "H03_unfold_basket": 10,
+      "H26_trash_bin_dispose": 2,
+      "H22_cutlery_align": 3,
+      "D2_notebook_from_stack": 10,
+      "D33_bimanual_sweep_dustpan": 6,
+      "D25_bimanual_tray_carry": 10
+    }
+  },
+  "panel_validation": {
+    "astra_30task_ood_sr": {
+      "zero_shot": 13.3,
+      "rpent": 67.2,
+      "enpire": 56.7,
+      "aspire": 37.2,
+      "embodiedevo": 68.9,
+      "roborsi": 50.0,
+      "seek": 20.6
+    },
+    "astra_6task_ood_sr": {
+      "zero_shot": 11.1,
+      "rpent": 63.9,
+      "enpire": 52.8,
+      "aspire": 25.0,
+      "embodiedevo": 61.1,
+      "roborsi": 47.2,
+      "seek": 27.8
+    },
+    "kendall_tau_b_vs_30task": 0.81
+  }
+}

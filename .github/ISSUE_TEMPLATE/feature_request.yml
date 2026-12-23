@@ -1,0 +1,12 @@
+name: Feature Request
+description: Propose a new task family, embodiment, metric, or harness adapter.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the requested capability and how it benefits embodied RSI evaluation.
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+# Lula robot descriptor for the ARX X5 arm (RoboDojo Assets/Robots/x5/X5A.urdf)
+api_version: 1.0
+cspace:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+root_link: base_link
+default_q: [0.0, 0.8, 0.8, 0.0, 0.0, 0.0]
+acceleration_limits: [10, 10, 10, 10, 10, 10]
+jerk_limits: [1000, 1000, 1000, 1000, 1000, 1000]
+cspace_to_urdf_rules:
+    - {name: joint7, rule: fixed, value: 0.0}
+    - {name: joint8, rule: fixed, value: 0.0}
+composite_task_spaces: []
