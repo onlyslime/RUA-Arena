@@ -473,7 +473,7 @@
     </tr>
     <tr>
       <th>Report</th>
-      <td><a href="https://arxiv.org/pdf/2612.37516" target="_blank" rel="noopener">arXiv</a></td>
+      <td><a href="https://arxiv.org/pdf/2612.37516" target="_blank" rel="noopener">arXiv</a> &middot; <a href="https://huggingface.co/papers/2612.37516" target="_blank" rel="noopener">Hugging Face</a></td>
     </tr>
     <tr>
       <th>Repository</th>

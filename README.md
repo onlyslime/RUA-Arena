@@ -8,7 +8,7 @@
 
 <h2 align="center">RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents</h2>
 
-<h2 align="center"><a href="https://xwzhang221.github.io/RUA-Arena/">Webpage</a> | <a href="https://xwzhang221.github.io/RUA-Arena/doc/">Document</a> | <a href="https://arxiv.org/pdf/2612.37516">Paper</a> | <a href="https://xwzhang221.github.io/RUA-Arena/#leaderboard">Leaderboard</a></h2>
+<h2 align="center"><a href="https://xwzhang221.github.io/RUA-Arena/">Webpage</a> | <a href="https://xwzhang221.github.io/RUA-Arena/doc/">Document</a> | <a href="https://arxiv.org/pdf/2612.37516">Paper</a> | <a href="https://huggingface.co/papers/2612.37516">Hugging Face</a> | <a href="https://xwzhang221.github.io/RUA-Arena/#leaderboard">Leaderboard</a></h2>
 
 </div>
 
@@ -20,7 +20,7 @@
 
 ## News
 
-- **December 22, 2026** — Released the [RUA-Arena paper](https://arxiv.org/pdf/2612.37516) and open-sourced the code and [documentation](https://xwzhang221.github.io/RUA-Arena/doc/).
+- **December 22, 2026** — Released the [RUA-Arena paper](https://arxiv.org/pdf/2612.37516) ([Hugging Face](https://huggingface.co/papers/2612.37516)) and open-sourced the code and [documentation](https://xwzhang221.github.io/RUA-Arena/doc/).
 
 ## ✨ Highlights
 
