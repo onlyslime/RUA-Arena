@@ -473,7 +473,7 @@
     </tr>
     <tr>
       <th>Report</th>
-      <td><a href="https://arxiv.org/pdf/2612.37516" target="_blank" rel="noopener">RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents (arXiv:2612.37516)</a></td>
+      <td><a href="https://arxiv.org/pdf/2612.37516" target="_blank" rel="noopener">arXiv</a></td>
     </tr>
     <tr>
       <th>Repository</th>
