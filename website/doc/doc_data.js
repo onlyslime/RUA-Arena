@@ -461,7 +461,7 @@
         </div>
         <div class="affil-line">
           <sup>1</sup> The Hong Kong Polytechnic University &nbsp;
-          <sup>2</sup> Yale University &nbsp;
+          <sup>2</sup> Nanyang Technological University &nbsp;
           <sup>3</sup> The University of Hong Kong &nbsp;
           <sup>4</sup> The Chinese University of Hong Kong &nbsp;
           <sup>5</sup> University of Aberdeen &nbsp;
