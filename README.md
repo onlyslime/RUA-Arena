@@ -25,7 +25,7 @@
 ## ✨ Highlights
 
 <p align="center">
-  <img src="website/assets/figures/fig1_teaser.png" width="85%"></img>
+  <img src="website/assets/figures/fig1_teaser.png" width="100%" alt="Overview of RUA-Arena">
 </p>
 
 <p align="center"><em>Overview of RUA-Arena. RUA-Arena benchmarks recursive self-improvement (RSI) harnesses with a frozen foundation model across 30 contact-rich manipulation families, 539 oracle-verified OpenUSD instances, 4 robot embodiments, 6 controlled distribution shifts, OS-kernel isolation, and time-aware evaluation.</em></p>
