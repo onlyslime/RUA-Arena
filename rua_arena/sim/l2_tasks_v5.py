@@ -1634,7 +1634,7 @@ class BimanualTrayCarry:
             sc.add_box("lid_coaster", (0.18, 0.15, 0.003), (*self.lid_coaster_xy, 0.0015), color=PALETTE["azure"], collide=False)
             self.hdl_x = 0.074 if is_obj else 0.094
             self.hdl_z = 0.083 if is_obj else 0.075
-            self.board = sc.add("soup_pot", f"rm_{rm_id}_body", meta["body_usd"],
+            self.board = sc.add("soup_pot", f"rm_{rm_id}_body", f"{self.RM_DIR}/{rm_id}/body.usd",
                                 xy=self.start_xy, yaw=0.0, scale=pot_sc, check=False)
             pot_mat = es.material(sc.st, "/World/mats/d25_pot_grip", 2.8, combine="max")
             es.bind_phys(sc.st.GetPrimAtPath(self.board.root), pot_mat)
@@ -1649,7 +1649,7 @@ class BimanualTrayCarry:
             bmn, bmx = self.board.aabb()
             bc = (bmn + bmx) / 2.0
             lid_z0 = float(bmn[2]) + float(meta["lid_rest_offset"][2]) * pot_sc + (0.008 if is_obj else 0.016)
-            self.lid = sc.add("pot_lid", f"rm_{rm_id}_lid", meta["lid_usd"],
+            self.lid = sc.add("pot_lid", f"rm_{rm_id}_lid", f"{self.RM_DIR}/{rm_id}/lid.usd",
                               xy=(float(bc[0]), float(bc[1])), z=lid_z0, yaw=sc.frame.Fyaw(0.0), world=True, scale=pot_sc, check=False)
             es.bind_phys(sc.st.GetPrimAtPath(self.lid.root), pot_mat)
             for _bp in self.lid.bodies:
@@ -2855,7 +2855,7 @@ class BimanualPitcherPour:
             self.rm_meta = meta
             self.lid_mat_xy = (-0.235 + _j(rng, 0.005), -0.02 + _j(rng, 0.005))
             sc.add_box("lid_mat", (0.15, 0.15, 0.003), (*self.lid_mat_xy, 0.0015), color=PALETTE["amber"], collide=False)
-            self.bowl = sc.add("pot", f"rm_{rm_id}_body", meta["body_usd"], xy=self.bowl_xy, yaw=0.0, scale=1.0, check=False)
+            self.bowl = sc.add("pot", f"rm_{rm_id}_body", f"{self.RM_DIR}/{rm_id}/body.usd", xy=self.bowl_xy, yaw=0.0, scale=1.0, check=False)
             from pxr import UsdPhysics as _UP32, PhysxSchema as _PS32b
             for _bp in self.bowl.bodies:
                 _pr = sc.st.GetPrimAtPath(_bp)
@@ -2865,7 +2865,7 @@ class BimanualPitcherPour:
             bmn, bmx = self.bowl.aabb()
             bc = (bmn + bmx) / 2.0
             lid_z0 = float(bmn[2]) + float(meta["lid_rest_offset"][2]) + 0.004
-            self.lid = sc.add("pot_lid", f"rm_{rm_id}_lid", meta["lid_usd"],
+            self.lid = sc.add("pot_lid", f"rm_{rm_id}_lid", f"{self.RM_DIR}/{rm_id}/lid.usd",
                               xy=(float(bc[0]), float(bc[1])), z=lid_z0, yaw=sc.frame.Fyaw(0.0), world=True, scale=1.0, check=False)
             lid_m = es.material(sc.st, "/World/mats/d32_lid_grip", 1.6, combine="max")
             es.bind_phys(sc.st.GetPrimAtPath(self.lid.root), lid_m)
