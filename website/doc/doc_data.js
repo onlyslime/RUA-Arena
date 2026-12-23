@@ -517,7 +517,7 @@
 <p>RUA-Arena fixes the foundation model, RGB-only observation interface, 6-DoF action channel, and episode budget while treating the software harness as the experimental variable.</p>
 
 <div class="figure-frame">
-  <img src="../assets/figures/fig2_protocol.png?v=20261222g" alt="Practice Freeze Transfer Protocol">
+  <img src="../assets/figures/fig2_protocol.png?v=20261223b" alt="Practice Freeze Transfer Protocol">
   <div class="figure-cap">Stage 1 Development Practice (K = 6 rollouts) -> SHA-256 Read-Only Freeze Gate -> Stage 2 Frozen Zero-Shot Transfer across Dev and 6 OOD axes.</div>
 </div>
 
@@ -1015,7 +1015,7 @@ mkdir -p "$OPTIX_CACHE_PATH"</code></pre>
 <p class="lead">Every task family pairs its Dev layout with five single-factor generalization axes plus a simultaneous 5-in-1 compositional split.</p>
 
 <div class="figure-frame">
-  <img src="../assets/figures/fig3_shifts_gallery.png?v=20261222g" alt="Six Controlled Generalization Axes">
+  <img src="../assets/figures/fig3_shifts_gallery.png?v=20261223b" alt="Six Controlled Generalization Axes">
   <div class="figure-cap">Camera-locked comparison of Dev and the six controlled distribution shifts: G-Scene, G-Obj, G-Task, G-Instr, G-Emb, and G-All.</div>
 </div>
 

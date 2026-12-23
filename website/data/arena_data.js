@@ -81,7 +81,7 @@ window.RUA_DATA = {
     { room: "Modern Kitchen", roomId: "parlor", role: "OOD", title: "Pencils by Reference Card", arm: "Franka Panda", surface: "Brushed steel island · greenery", img: "assets/studio/task__H07_pencils_by_card.jpg" },
     { room: "Executive Office", roomId: "rw_office", role: "OOD", title: "Child Safety Sorting", arm: "UR5e", surface: "Pale ribbed-ash desk · shelving", img: "assets/studio/task__H04_child_safety.jpg" },
     { room: "Marble Kitchen Island", roomId: "kitchen", role: "OOD", title: "Unfold Storage Basket", arm: "Franka Panda", surface: "Round veined marble island", img: "assets/studio/room__kitchen.jpg" },
-    { room: "Sunlit Living Room", roomId: "dev_living", role: "OOD", title: "Spring Drawer Hold", arm: "Dual ARX X5", surface: "Matte white table · sofa backdrop", img: "assets/studio/shift__D3_spring_drawer__G-Scene.jpg" },
+    { room: "Sunlit Living Room", roomId: "dev_living", role: "OOD", title: "Spring Drawer Hold", arm: "Dual ARX X5", surface: "Matte white table · sofa backdrop", img: "assets/studio/shift__D3_spring_drawer__G-Scene.jpg?v=20261223b" },
     { room: "Modern Kitchen", roomId: "parlor", role: "OOD", title: "Double-Door Cabinet", arm: "Dual I2RT YAM", surface: "Brushed steel counter · planters", img: "assets/studio/task__D23_double_door_cabinet.jpg" },
     { room: "Parquet Study", roomId: "dev_wood", role: "Practice", title: "Laptop Stabilize Open", arm: "Dual ARX X5", surface: "Ash-oak desk · walnut shelves", img: "assets/studio/task__D30_laptop_stabilize_open.jpg" },
     { room: "Walnut Dining Room", roomId: "dining", role: "OOD", title: "Coaster Swap", arm: "Dual ARX X5", surface: "Carved dining chairs · oval table", img: "assets/studio/task__D29_bimanual_swap_coasters.jpg" },
@@ -240,13 +240,13 @@ window.RUA_DATA = {
       label: "Spring Drawer Hold",
       armPair: "Dual ARX X5 → Dual I2RT YAM",
       images: {
-        Dev: "assets/studio/shift__D3_spring_drawer__Dev.jpg",
-        Scene: "assets/studio/shift__D3_spring_drawer__G-Scene.jpg",
-        Object: "assets/studio/shift__D3_spring_drawer__G-Obj.jpg",
-        Task: "assets/studio/shift__D3_spring_drawer__G-Task.jpg",
-        Instruction: "assets/studio/shift__D3_spring_drawer__G-Instr.jpg",
-        Embodiment: "assets/studio/shift__D3_spring_drawer__G-Emb.jpg",
-        Compositional: "assets/studio/shift__D3_spring_drawer__G-All.jpg"
+        Dev: "assets/studio/shift__D3_spring_drawer__Dev.jpg?v=20261223b",
+        Scene: "assets/studio/shift__D3_spring_drawer__G-Scene.jpg?v=20261223b",
+        Object: "assets/studio/shift__D3_spring_drawer__G-Obj.jpg?v=20261223b",
+        Task: "assets/studio/shift__D3_spring_drawer__G-Task.jpg?v=20261223b",
+        Instruction: "assets/studio/shift__D3_spring_drawer__G-Instr.jpg?v=20261223b",
+        Embodiment: "assets/studio/shift__D3_spring_drawer__G-Emb.jpg?v=20261223b",
+        Compositional: "assets/studio/shift__D3_spring_drawer__G-All.jpg?v=20261223b"
       },
       prompts: {
         Dev: "Place the small item lying on the table in the drawer that is second from the top. That drawer springs shut the moment it is released.",

@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261216b">
   <link rel="stylesheet" href="styles.css?v=20261222h">
-  <script defer src="data/arena_data.js?v=20261222j"></script>
+  <script defer src="data/arena_data.js?v=20261223b"></script>
   <script defer src="app.js?v=20261222h"></script>
 </head>
 <body>
@@ -91,8 +91,8 @@
               <div><b>Pinned Foundation VLM</b><small>Weights frozen · shared by all 7</small></div>
             </div>
             <div class="p-dev-chip">
-              <img src="assets/studio/shift__D23_double_door_cabinet__Dev.jpg" alt="D03 Dev world">
-              <div><b>D03 · Dev World</b><small>81 Dev layouts · Budget K = 6</small></div>
+              <img src="assets/studio/shift__D30_laptop_stabilize_open__Dev.jpg" alt="D10 Dev world">
+              <div><b>D10 · Dev World</b><small>81 Dev layouts · Budget K = 6</small></div>
             </div>
           </div>
 
@@ -101,19 +101,19 @@
             <div class="p-layers">
               <div class="p-layer" data-layer="code">
                 <div class="p-layer-hd"><span data-cicon="code"></span><b>Policy Code</b></div>
-                <pre class="p-mini-code"><span>+ def open_doors():</span>
-  move("both", hinge)</pre>
+                <pre class="p-mini-code"><span>+ def open_lid():</span>
+  brace(base), lift</pre>
                 <div class="p-layer-pills"><span>ENPIRE</span><span>EmbodiedEvo</span></div>
               </div>
               <div class="p-layer" data-layer="skills">
                 <div class="p-layer-hd"><span data-cicon="puzzle"></span><b>Skill Library</b></div>
-                <pre class="p-mini-code"><span>✓ grasp_handle_v3</span>
-├─ pull_arc · └─ stow</pre>
+                <pre class="p-mini-code"><span>✓ pinch_bezel_v3</span>
+└─ hold_base · arc</pre>
                 <div class="p-layer-pills"><span>ASPIRE</span><span>RoboRSI</span></div>
               </div>
               <div class="p-layer" data-layer="memory">
                 <div class="p-layer-hd"><span data-cicon="brain_real"></span><b>Memory &amp; Rules</b></div>
-                <pre class="p-mini-code"><span># lesson_04: clear</span>
+                <pre class="p-mini-code"><span># lesson_04: brace</span>
 rule: dual-arm sync</pre>
                 <div class="p-layer-pills"><span>RPent</span><span>SEEK</span></div>
               </div>
@@ -176,11 +176,11 @@ rule: dual-arm sync</pre>
             </div>
             <div class="p-ood-shot">
               <div class="p-ood-img">
-                <img src="assets/studio/shift__D23_double_door_cabinet__G-All.jpg" alt="D03 5-in-1 OOD rollout">
+                <img src="assets/studio/shift__D30_laptop_stabilize_open__G-All.jpg" alt="D10 5-in-1 OOD rollout">
                 <span class="p-ood-badge">5-IN-1 OOD</span>
               </div>
               <div class="p-ood-meta">
-                <div><b>D03 · Frozen Rollout</b><small id="transfer-access">Read-only · 458 held-out</small></div>
+                <div><b>D10 · Frozen Rollout</b><small id="transfer-access">Read-only · 458 held-out</small></div>
                 <span class="p-timer">t<sub>wall</sub></span>
               </div>
             </div>
