@@ -49,10 +49,10 @@ The [RUA-Arena documentation](https://xwzhang221.github.io/RUA-Arena/doc/) is th
 | [Usage Overview](https://xwzhang221.github.io/RUA-Arena/doc/#usage/overview) | End-to-end walkthrough of the Practice -> Freeze -> Transfer workflow. |
 | [Install & Download](https://xwzhang221.github.io/RUA-Arena/doc/#usage/install-and-download) | Environment setup, Isaac Sim configuration, OpenUSD assets, and RGB perception stack. |
 | [Quick Evaluation](https://xwzhang221.github.io/RUA-Arena/doc/#usage/quick-evaluation) | Offline table reproduction, smoke tests, 30-task sweeps, and scoring commands. |
-| [Harness Integration](https://xwzhang221.github.io/RUA-Arena/doc/#usage/harness-integration) | Narrow 6-DoF JSON-RPC API, 3-step freeze contract, and custom harness template. |
+| [Model & Harness Integration](https://xwzhang221.github.io/RUA-Arena/doc/#usage/harness-integration) | Plug in any VLM (OpenAI/Claude/Gemini/vLLM) or custom RSI harness (`BaseHarness`). |
+| [RUA-Arena Submission](https://xwzhang221.github.io/RUA-Arena/doc/#usage/submission) | Three submission tracks, `validate-submission` audit CLI, and leaderboard intake. |
 | [Simulation Tasks Details](https://xwzhang221.github.io/RUA-Arena/doc/#sim-tasks) | All 30 single-arm and bimanual Isaac Sim families across six capability domains. |
-| [6 Controlled OOD Shifts](https://xwzhang221.github.io/RUA-Arena/doc/#sim-tasks/ood-shifts) | Controlled shift axes, 4 robot embodiments, 8 indoor rooms, and `ProcessMonitor`. |
-| [Configurations](https://xwzhang221.github.io/RUA-Arena/doc/#usage/configurations) | `RUA_*` environment variables, manifest schema, budgets, and inference settings. |
+| [Configurations](https://xwzhang221.github.io/RUA-Arena/doc/#usage/configurations) | `RUA_*` environment variables, model providers, manifest schema, and budgets. |
 | [Common Issues](https://xwzhang221.github.io/RUA-Arena/doc/#common-issue) | Troubleshooting for Isaac Sim startup, `setpriv` seals, SHA-256 checks, and VRAM. |
 
 ## 🗂️ Repository Structure
@@ -68,17 +68,18 @@ tests/                 offline test suite (manifest, metrics, security seals, hy
 website/               project webpage and online documentation wiki (website/doc/)
 ```
 
-## 🔌 Harness Integration
+## 🔌 Model & Harness Integration
 
-Any Robot-Use Agent or RSI harness connects to RUA-Arena through the narrow HTTP JSON-RPC channel exposed by `rua_arena/sim/agent_env.py` without modifying the simulator:
+RUA-Arena supports evaluating **any foundation model** (OpenAI-compatible APIs, local vLLM/SGLang/Ollama, Gemini, Anthropic Claude, Codex, Antigravity) and **any custom RSI harness** without modifying the simulator:
 
 ```text
-POST /look | /camera_info | /move | /gripper | /set_compliance | /park
+rua_arena/harness/model_backends.py   # Pluggable VLMClient (OpenAI-compat, Anthropic, vLLM)
+rua_arena/harness/harness_api.py      # BaseHarness + `rua-arena eval-custom` runner
 examples/custom_harness_template.py   # Minimal Practice -> Freeze -> Transfer starter
-rua_arena/harness/external_adapters/  # Adapters for 6 RSI harnesses (RPent..SEEK)
+POST /look | /camera_info | /move | /gripper | /set_compliance | /park
 ```
 
-Harnesses practice on `Dev` (`K <= 6` rollouts) with binary completion feedback, seal all learned artifacts read-only under SHA-256, and run a single autonomous closed-loop rollout on each canonical split with `allow_evaluate=False`. Run `python examples/custom_harness_template.py --dry-run` to validate freeze and tamper checks offline.
+Subclass `BaseHarness` and run `rua-arena eval-custom --adapter <file.py:Class>` (or point `--api-base` at any Vision API) to enforce Stage 1 (`K <= 6`), SHA-256 read-only freezing, and Stage 2 single-rollout grading automatically. See [Model & Harness Integration](https://xwzhang221.github.io/RUA-Arena/doc/#usage/harness-integration).
 
 ## 🏆 Leaderboard
 
@@ -86,7 +87,7 @@ View live rankings on the [RUA-Arena Leaderboard](https://xwzhang221.github.io/R
 
 **Main Benchmark (4,410 Episodes).** All seven harnesses (`EmbodiedEvo`, `RPent`, `ENPIRE`, `RoboRSI`, `ASPIRE`, `SEEK`, and `Zero-Shot`) are evaluated across 30 task families (210 canonical episodes per harness) on three pinned foundation models (`GPT-6.3 Astra`, `Gemini 4 Neon`, `GPT-6-Luna`) at matched `medium` reasoning effort, alongside 546 audited protocol ablation episodes (Figure 6 / Table D.1). Run `rua-arena reproduce-tables --table all` to reproduce every paper table offline from `results/`.
 
-**Submission & Verification.** The full evaluation stack is open source for local debugging and iteration. Official leaderboard entries require complete 210-episode coverage, 100% `ProcessMonitor` trajectory logs, verified Stage 2 SHA-256 artifact seals, and full wall-clock latency accounting; see [RUA-Arena Submission](https://xwzhang221.github.io/RUA-Arena/doc/#usage/submission).
+**Submission & Verification.** Submissions are open for new foundation models (Track A), new RSI harnesses (Track B), and custom model+harness systems (Track C). Validate any run locally with `rua-arena validate-submission <run_dir>` before opening a PR and leaderboard issue; see [RUA-Arena Submission](https://xwzhang221.github.io/RUA-Arena/doc/#usage/submission).
 
 ## 📝 Citation
 

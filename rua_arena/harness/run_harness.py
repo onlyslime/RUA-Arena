@@ -640,7 +640,10 @@ def run_episode(
             step_budget=int(res.get("step_budget", step_budget)),
             goal_photo_path=goal_photo_path,
             model=model,
-            reasoning_effort="medium",
+            reasoning_effort=os.environ.get("RUA_REASONING_EFFORT", "medium"),
+            provider=os.environ.get("RUA_MODEL_PROVIDER", "auto"),
+            api_base=os.environ.get("RUA_API_BASE") or None,
+            api_key_env=os.environ.get("RUA_API_KEY_ENV") or None,
         )
     else:
         prompt = _build_episode_prompt(
@@ -698,16 +701,28 @@ def main() -> None:
     ap.add_argument("--dev-episodes", type=int, default=3, help="Dev exploration episodes for RSI harnesses")
     ap.add_argument("--max-per-subset", type=int, default=2)
     ap.add_argument("--robot", default="franka")
-    ap.add_argument("--gpu", type=int, default=6)
-    ap.add_argument("--ssh-host", default="robodojo-pro5k-8gpu")
+    ap.add_argument("--gpu", type=int, default=0)
+    ap.add_argument("--ssh-host", default="local")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--model", default="gpt-6.2-sol")
+    ap.add_argument("--model", default="gpt-6.3-astra")
+    ap.add_argument("--effort", default="medium", help="VLM reasoning effort (default: medium)")
+    ap.add_argument("--provider", default="auto", choices=["auto", "openai_compat", "anthropic", "codex_oauth", "agy_bridge"], help="VLM backend provider")
+    ap.add_argument("--api-base", default="", help="OpenAI-compatible /v1 API base URL (e.g. vLLM, OpenRouter, Gemini, OpenAI)")
+    ap.add_argument("--api-key-env", default="", help="Environment variable holding the API key for --api-base")
     ap.add_argument("--step-budget", type=int, default=35)
     ap.add_argument("--lessons-file", default=None, help="Load pre-frozen lessons.md and skip Dev exploration (for G-Emb / resume)")
     ap.add_argument("--subset-alias", default=None, help="Override recorded subset name (e.g. G-Emb when running held-out robot on Dev layouts)")
     ap.add_argument("--skip-existing", action="store_true", help="Skip (subset, layout_id) pairs already present in results.jsonl")
     ap.add_argument("--include-dev", action="store_true", help="For zero_shot, also evaluate Dev subset (default: OOD-only)")
     args = ap.parse_args()
+
+    os.environ["RUA_REASONING_EFFORT"] = args.effort
+    if args.provider != "auto":
+        os.environ["RUA_MODEL_PROVIDER"] = args.provider
+    if args.api_base:
+        os.environ["RUA_API_BASE"] = args.api_base
+    if args.api_key_env:
+        os.environ["RUA_API_KEY_ENV"] = args.api_key_env
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)

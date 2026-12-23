@@ -264,9 +264,12 @@ def run_vlm_zeroshot_episode(
     cameras: list[str],
     step_budget: int = 35,
     goal_photo_path: str | None = None,
-    model: str = "gpt-6.2-sol",
+    model: str = "gpt-6.3-astra",
     reasoning_effort: str = "medium",
     max_vlm_turns: int = 35,
+    provider: str = "auto",
+    api_base: str | None = None,
+    api_key_env: str | None = None,
 ) -> tuple[int, str]:
     """Run one pure VLM direct-action Zero-Shot episode (NO Codex, NO Bash, NO MCP, NO evaluate)."""
     ep_dir = Path(ep_dir).resolve()
@@ -288,11 +291,28 @@ def run_vlm_zeroshot_episode(
         goal_url = _img_to_data_url(Path(goal_photo_path), max_side=512)
 
     from agy_seal import is_antigravity_model
+    from model_backends import VLMClient, resolve_backend
+
     agy_bridge = None
-    if is_antigravity_model(model):
+    vlm_client: VLMClient | None = None
+    if is_antigravity_model(model) and provider in ("auto", "agy_bridge"):
         from agy_responses_bridge import AgyResponsesBridge
         agy_bridge = AgyResponsesBridge(model=model, effort=reasoning_effort or "medium")
         log_lines.append(f"[PureVLM-ZeroShot] Antigravity ACP bridge ready model={agy_bridge.cli_slug} effort={agy_bridge.effort}")
+    else:
+        backend_cfg = resolve_backend(
+            model,
+            provider=provider,
+            api_base=api_base,
+            api_key_env=api_key_env,
+            reasoning_effort=reasoning_effort,
+        )
+        if backend_cfg.provider in ("openai_compat", "anthropic"):
+            vlm_client = VLMClient(backend_cfg)
+            log_lines.append(
+                f"[PureVLM-ZeroShot] Pluggable VLM backend ready provider={backend_cfg.provider} "
+                f"model={backend_cfg.model} base={backend_cfg.api_base}"
+            )
 
     history: list[str] = []
     steps_used = 0
@@ -350,13 +370,16 @@ def run_vlm_zeroshot_episode(
 
             input_items = [{"role": "user", "content": user_blocks}]
             try:
-                raw_out, usage = _call_vlm_responses(
-                    input_items,
-                    model=agy_bridge.cli_slug if agy_bridge is not None else model,
-                    reasoning_effort=reasoning_effort,
-                    bridge_url=agy_bridge.responses_url if agy_bridge is not None else None,
-                    bridge_token=agy_bridge.token if agy_bridge is not None else None,
-                )
+                if vlm_client is not None:
+                    raw_out, usage = vlm_client.complete(SYSTEM_INSTRUCTIONS, user_blocks)
+                else:
+                    raw_out, usage = _call_vlm_responses(
+                        input_items,
+                        model=agy_bridge.cli_slug if agy_bridge is not None else model,
+                        reasoning_effort=reasoning_effort,
+                        bridge_url=agy_bridge.responses_url if agy_bridge is not None else None,
+                        bridge_token=agy_bridge.token if agy_bridge is not None else None,
+                    )
                 total_tokens += int(usage.get("total_tokens") or 0)
                 parsed = _parse_action_json(raw_out)
                 err_str = ""

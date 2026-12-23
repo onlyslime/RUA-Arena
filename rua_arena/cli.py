@@ -131,6 +131,18 @@ def cmd_score(args: argparse.Namespace) -> int:
     return subprocess.call(cmd)
 
 
+def cmd_eval_custom(args: argparse.Namespace) -> int:
+    from rua_arena.harness.harness_api import main as custom_main
+
+    return custom_main(list(args.extra))
+
+
+def cmd_validate_submission(args: argparse.Namespace) -> int:
+    from rua_arena.harness.submission import main as sub_main
+
+    return sub_main(list(args.extra))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="rua-arena",
@@ -161,6 +173,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_score = sub.add_parser("score", help="Aggregate and compare evaluation runs via compare_harnesses.py")
     p_score.add_argument("extra", nargs=argparse.REMAINDER)
     p_score.set_defaults(func=cmd_score)
+
+    p_custom = sub.add_parser("eval-custom", help="Run any custom BaseHarness adapter with Practice->Freeze->Transfer")
+    p_custom.add_argument("extra", nargs=argparse.REMAINDER)
+    p_custom.set_defaults(func=cmd_eval_custom)
+
+    p_val = sub.add_parser("validate-submission", help="Audit an evaluation directory against official leaderboard rules")
+    p_val.add_argument("extra", nargs=argparse.REMAINDER)
+    p_val.set_defaults(func=cmd_validate_submission)
     return parser
 
 

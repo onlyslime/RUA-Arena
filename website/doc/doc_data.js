@@ -641,14 +641,88 @@ curl -s http://127.0.0.1:18114/health</code></pre>
 
     {
       id: "usage/harness-integration",
-      title: "Harness Integration",
+      title: "Model & Harness Integration",
       section: "Usage",
       html: `
-<h1>Harness Integration</h1>
-<p class="lead">Connect any custom Robot-Use Agent (RUA) or RSI harness through the narrow HTTP JSON-RPC simulator API.</p>
+<h1>Model &amp; Harness Integration</h1>
+<p class="lead">Plug in any Vision-Language Model (OpenAI, Claude, Gemini, Qwen-VL, local vLLM/SGLang/Ollama) and any custom Robot-Use Agent or RSI harness without modifying the simulator.</p>
 
-<h2>1. Agent-permitted JSON-RPC endpoints</h2>
-<p>The agent subprocess runs isolated from Isaac Sim (<code>rua_arena/sim/agent_env.py</code>) and communicates only via these endpoints (also wrapped by <code>rua_arena/harness/rg_cli.py</code>):</p>
+<h2>1. Plugging in any foundation model</h2>
+<p><code>rua_arena/harness/model_backends.py</code> exposes a unified zero-dependency <code>VLMClient</code> supporting four backend providers:</p>
+
+<div class="table-scroll">
+  <table class="doc-table spec-table">
+    <tbody>
+      <tr><td>OPENAI_COMPAT</td><td>Any OpenAI-compatible <code>/v1/chat/completions</code> Vision endpoint: OpenAI API, Gemini OpenAI-compat, OpenRouter, vLLM, SGLang, Ollama, Qwen-VL, InternVL. Configure via <code>--api-base</code> / <code>RUA_API_BASE</code> and <code>RUA_API_KEY</code>.</td></tr>
+      <tr><td>ANTHROPIC</td><td>Native Anthropic Messages API (<code>/v1/messages</code>) for Claude models via <code>--provider anthropic</code> and <code>ANTHROPIC_API_KEY</code>.</td></tr>
+      <tr><td>CODEX_OAUTH</td><td>Official Codex CLI / OAuth Responses backend (used for GPT-6.3 Astra and GPT-6-Luna).</td></tr>
+      <tr><td>AGY_BRIDGE</td><td>Sealed Antigravity ACP bridge (<code>rg-sealed-vlm</code>, zero MCP, used for Gemini 4 Neon).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Evaluate a custom VLM on Zero-Shot</h3>
+<pre><code># Example 1: Local vLLM / SGLang server (e.g., Qwen2.5-VL-72B-Instruct)
+export RUA_API_BASE=http://127.0.0.1:8000/v1
+export RUA_API_KEY=EMPTY
+rua-arena eval \\
+  --harness zero_shot \\
+  --provider openai_compat \\
+  --model Qwen/Qwen2.5-VL-72B-Instruct \\
+  --task H03_unfold_basket \\
+  --include-dev \\
+  --out ./eval_outputs/qwen_zs
+
+# Example 2: Native Anthropic Claude API
+export ANTHROPIC_API_KEY=sk-ant-...
+rua-arena eval \\
+  --harness zero_shot \\
+  --provider anthropic \\
+  --model claude-sonnet-4-5 \\
+  --task H03_unfold_basket \\
+  --include-dev \\
+  --out ./eval_outputs/claude_zs</code></pre>
+
+<h3>Use VLMClient inside any custom harness</h3>
+<pre><code>from rua_arena.harness.model_backends import VLMClient
+
+vlm = VLMClient.from_env("Qwen/Qwen2.5-VL-72B-Instruct", api_base="http://127.0.0.1:8000/v1")
+text, usage = vlm.complete(system_prompt, user_blocks)  # input_text + input_image blocks</code></pre>
+
+<h2>2. Plugging in any custom RSI harness</h2>
+<p>Subclass <code>BaseHarness</code> in <code>rua_arena/harness/harness_api.py</code> and launch it through <code>rua-arena eval-custom</code>. The runner automatically enforces the Stage 1 budget (<code>K &lt;= 6</code>), read-only SHA-256 artifact freeze (<code>chmod a-w</code>), Stage 2 post-episode tamper checks, host-only <code>/check</code>, and full wall-clock timing.</p>
+
+<pre><code>from pathlib import Path
+from rua_arena.harness.harness_api import BaseHarness, SimClient
+from rua_arena.harness.model_backends import VLMClient
+
+class MyRSIHarness(BaseHarness):
+    name = "my_rsi_harness"
+
+    def after_practice_feedback(self, layout, artifact_dir: Path, *, success: bool, steps: int) -&gt; None:
+        # Stage 1 only: update skills, code, prompts, or lessons inside artifact_dir
+        ...
+
+    def act_episode(self, sim: SimClient, layout, artifact_dir: Path, *, allow_write: bool, step_budget: int = 35) -&gt; None:
+        obs = sim.post("/look", {"include_depth": False})
+        cam_info = sim.post("/camera_info")
+        # Query self.vlm (or your own policy) with RGB + state + frozen artifact_dir, then call /move &amp; /gripper</code></pre>
+
+<p>Validate the reference template offline, then run your adapter on one task or all 30 tasks:</p>
+<pre><code># Offline dry-run (no GPU or API key required)
+python examples/custom_harness_template.py --dry-run
+
+# Live evaluation via rua-arena eval-custom (single task or --tasks all)
+rua-arena eval-custom \\
+  --adapter examples/custom_harness_template.py:ExampleCustomHarness \\
+  --model Qwen/Qwen2.5-VL-72B-Instruct \\
+  --api-base http://127.0.0.1:8000/v1 \\
+  --sim-url http://127.0.0.1:18200 \\
+  --tasks H03_unfold_basket \\
+  --out ./eval_outputs/my_rsi_run</code></pre>
+
+<h2>3. Direct HTTP JSON-RPC simulator API</h2>
+<p>External or non-Python harnesses can also talk directly to <code>rua_arena/sim/agent_env.py</code> through six agent-permitted HTTP endpoints (also wrapped by <code>rua_arena/harness/rg_cli.py</code>):</p>
 
 <div class="table-scroll">
   <table class="doc-table">
@@ -668,27 +742,6 @@ curl -s http://127.0.0.1:18114/health</code></pre>
 
 <h3>Host-only privileged endpoints</h3>
 <p><code>POST /reset</code> and <code>POST /check</code> require the per-run <code>X-RG-Host-Secret</code> HTTP header held exclusively by the host orchestrator and stripped from agent environments. During Stage 2 (<code>allow_evaluate=False</code>), agent calls to <code>/check</code> are hard-rejected.</p>
-
-<h2>2. Three-step lifecycle contract</h2>
-<ol>
-  <li><strong>Stage 1 (Dev Practice, K &lt;= 6):</strong> Reset on <code>Dev</code> seeds with <code>allow_evaluate=True</code>. After each 35-step trial, read binary completion from host <code>/check</code> and update harness artifacts (code, skills, memory). Stop early if 2 distinct <code>Dev</code> seeds pass.</li>
-  <li><strong>Freeze Gate:</strong> Hash all files in the learned artifact directory with SHA-256 and apply <code>chmod a-w</code> recursively.</li>
-  <li><strong>Stage 2 (Frozen Transfer):</strong> Spawn a fresh isolated workspace per canonical split (<code>Dev</code> + 6 OOD axes), reset with <code>allow_evaluate=False</code>, execute one 35-step autonomous rollout, verify identical SHA-256 digest post-episode, and log host <code>/check</code> + full wall-clock time.</li>
-</ol>
-
-<h2>3. Minimal starter template</h2>
-<p>A self-contained starter template is provided in <code>examples/custom_harness_template.py</code>. Validate its SHA-256 freeze and tamper check offline first:</p>
-<pre><code>python examples/custom_harness_template.py --dry-run
-# Expected: [DRY-RUN PASS] Sealed 1 artifact file(s): {'skills.py': '...'}</code></pre>
-
-<p>Implement your closed-loop policy inside <code>run_policy_episode(...)</code>:</p>
-<pre><code>def run_policy_episode(sim: SimClient, artifact_dir: Path, *, allow_write: bool, step_budget: int = 35) -&gt; int:
-    obs = sim.post("/look", {"include_depth": False})
-    cam_info = sim.post("/camera_info")
-    # 1. Load frozen skills/memory from artifact_dir (read-only when allow_write=False)
-    # 2. Query pinned VLM using obs["images"] (RGB only) + obs["state"] + cam_info
-    # 3. Execute atomic actions via sim.post("/move", ...), sim.post("/gripper", ...)
-    ...</code></pre>
 `
     },
 
@@ -713,6 +766,9 @@ curl -s http://127.0.0.1:18114/health</code></pre>
       <tr><td>RUA_MODELS_ROOT</td><td>Default: <code>./models</code>. Directory holding SAM 3.1, DA3-GIANT, and GraspGenX weights.</td></tr>
       <tr><td>RUA_PERCEPTION_URL</td><td>Default: <code>http://127.0.0.1:18114</code>. Shared RGB-only perception server endpoint.</td></tr>
       <tr><td>RUA_PERCEPTION_GPU</td><td>Default: <code>0</code>. GPU index dedicated to the RGB perception stack.</td></tr>
+      <tr><td>RUA_MODEL_PROVIDER</td><td>Default: <code>auto</code>. Select <code>openai_compat</code>, <code>anthropic</code>, <code>codex_oauth</code>, or <code>agy_bridge</code>.</td></tr>
+      <tr><td>RUA_API_BASE / RUA_API_KEY</td><td>OpenAI-compatible <code>/v1</code> base URL and key for OpenAI, Gemini OpenAI-compat, OpenRouter, vLLM, SGLang, or Ollama.</td></tr>
+      <tr><td>ANTHROPIC_API_KEY</td><td>API key for native Anthropic Claude evaluation (<code>--provider anthropic</code>).</td></tr>
       <tr><td>RUA_CODEX_BIN / RUA_AGY_BIN</td><td>Auto-detected from <code>PATH</code>. CLI paths for Codex and sealed Antigravity backbones.</td></tr>
       <tr><td>RUA_PROXY_URL</td><td>Default: empty. Optional outbound HTTPS proxy.</td></tr>
     </tbody>
@@ -848,9 +904,73 @@ rua-arena score ./eval_outputs/my_run</code></pre>
       section: "Usage",
       html: `
 <h1>RUA-Arena Submission</h1>
-<p class="lead">Mandatory verification invariants, evaluation metrics, and leaderboard submission checklist.</p>
+<p class="lead">Integrate a new foundation model or RSI harness, audit your 210-episode bundle locally, open the adapter pull request, and submit an official leaderboard entry.</p>
 
-<h2>1. Reported leaderboard metrics</h2>
+<div class="action-cards">
+  <a class="action-card" href="https://github.com/xwzhang221/RUA-Arena/issues/new?template=leaderboard_submission.yml" target="_blank" rel="noopener">
+    <span class="action-card-title">Submit a leaderboard entry &rarr;</span>
+    <span class="action-card-desc">Open the structured GitHub Leaderboard Submission form</span>
+  </a>
+  <a class="action-card" href="https://github.com/xwzhang221/RUA-Arena/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+    <span class="action-card-title">Read the contribution guide &rarr;</span>
+    <span class="action-card-desc">Review adapter PR conventions and offline CI checks</span>
+  </a>
+</div>
+
+<div class="doc-callout">
+  <strong>Required submission order</strong>
+  Validate locally first, open the adapter PR second (for new harnesses or custom model providers), and submit the Leaderboard issue third with your exact commit SHA and <code>validate-submission</code> audit report.
+</div>
+
+<h2>1. Supported submission tracks</h2>
+<div class="table-scroll">
+  <table class="doc-table spec-table">
+    <tbody>
+      <tr><td>TRACK A: NEW MODEL</td><td>Evaluate a new foundation model (e.g., Claude, Qwen-VL, InternVL, Gemini, GPT, or local vLLM checkpoint) under one or more official harnesses (<code>Zero-Shot</code>, <code>RPent</code>, <code>EmbodiedEvo</code>, etc.) via <a href="#usage/harness-integration">Model &amp; Harness Integration</a>.</td></tr>
+      <tr><td>TRACK B: NEW HARNESS</td><td>Evaluate a new Robot-Use Agent or RSI harness on a pinned foundation model using <code>BaseHarness</code> (<code>rua-arena eval-custom</code>) or the HTTP JSON-RPC interface.</td></tr>
+      <tr><td>TRACK C: FULL CUSTOM</td><td>Evaluate a paired custom foundation model and custom RSI harness under identical Stage 1 (<code>K &lt;= 6</code>), SHA-256 freeze, RGB-only, and <code>ProcessMonitor</code> rules.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>2. Before you submit</h2>
+<ul>
+  <li>Your adapter works with <code>rua-arena eval</code> / <code>rua-arena eval-custom</code> or documents exact setup and environment variables in its README.</li>
+  <li>All <strong>30 task families x 7 canonical splits = 210 episodes</strong> are complete in <code>results.jsonl</code> (<code>layout_id == 0</code>).</li>
+  <li>Every passing episode has valid <code>ProcessMonitor</code> traces (<code>monitor_samples &gt; 0</code>, <code>process_violations == []</code>, <code>strict_failed == []</code>).</li>
+  <li>Stage 1 practice is capped at <code>K &lt;= 6</code> Dev rollouts per family with SHA-256 read-only freezing before Stage 2 (or stateless Zero-Shot), zero test-time retries or rewards, and full end-to-end wall-clock latency recorded.</li>
+  <li>Offline checks pass locally (<code>pytest</code> and <code>rua-arena validate-submission</code>).</li>
+</ul>
+
+<h2>3. Audit your evaluation bundle locally</h2>
+<p>Expected directory structure for a complete 30-task submission archive:</p>
+<pre><code>eval_outputs/&lt;submission_name&gt;/
+├── H01_lamp_on_book/
+│   ├── dev_rsi_summary.json      # Stage 1 rollouts used (K &lt;= 6) + SHA-256 freeze manifest
+│   ├── results.jsonl             # 7 canonical Stage 2 records (Dev + 6 OOD axes)
+│   ├── eval_Dev_00/result.json   # Deterministic check + ProcessMonitor trace
+│   ├── eval_G-Scene_00/result.json
+│   └── ... (all 7 splits)
+└── ... (all 30 task families)</code></pre>
+
+<p>Run the official offline pre-submission validator before opening an issue:</p>
+<pre><code># Full 30-task / 210-episode audit + JSON report export
+rua-arena validate-submission ./eval_outputs/&lt;submission_name&gt; \\
+  --json-out submission_report.json
+
+# Smoke-test audit during development (&lt; 210 episodes)
+rua-arena validate-submission ./eval_outputs/smoke_run --allow-partial</code></pre>
+
+<h2>4. Open the adapter PR &amp; submit the application</h2>
+<ol>
+  <li><strong>Open a pull request (Track B / Track C):</strong> Add your minimal adapter under <code>rua_arena/harness/external_adapters/</code> (starting from <code>examples/custom_harness_template.py</code>) with dependencies, model backend flags, and expected smoke results.</li>
+  <li><strong>Publish the verification archive:</strong> Host your audited bundle (<code>results.jsonl</code>, <code>dev_rsi_summary.json</code>, <code>eval_*/result.json</code>, and <code>submission_report.json</code>) on GitHub Releases, Hugging Face, or Zenodo.</li>
+  <li><strong>Submit the Leaderboard issue:</strong> Fill out the <a href="https://github.com/xwzhang221/RUA-Arena/issues/new?template=leaderboard_submission.yml" target="_blank" rel="noopener">Leaderboard Submission form</a> with your submission track, adapter PR URL and commit SHA, exact model / provider / reasoning effort, <code>rua-arena validate-submission</code> PASS output, and archive link.</li>
+</ol>
+
+<h2>5. Review &amp; official leaderboard metrics</h2>
+<p>Maintainers verify the submitted archive against <code>manifests/public_v5.json</code>, confirm 100% <code>ProcessMonitor</code> coverage and freeze digests, and add verified rows to the <a href="../#leaderboard">RUA-Arena Leaderboard</a>:</p>
+
 <div class="table-scroll">
   <table class="doc-table spec-table">
     <tbody>
@@ -864,17 +984,13 @@ rua-arena score ./eval_outputs/my_run</code></pre>
   </table>
 </div>
 
-<h2>2. Mandatory pre-submission audit</h2>
-<ol>
-  <li><strong>Complete 210-episode coverage:</strong> Zero missing cells across all <code>30 tasks x 7 splits</code> in <code>results.jsonl</code>.</li>
-  <li><strong>100% ProcessMonitor coverage:</strong> Every passing episode has non-empty <code>process_diag.monitor_samples</code>, <code>process_violations == []</code>, and <code>strict_failed == []</code>.</li>
-  <li><strong>Zero Stage 2 freeze violations:</strong> Post-episode SHA-256 digests match <code>frozen_harness</code> on every split.</li>
-  <li><strong>Matched inference settings:</strong> Exact pinned model identifier, matched <code>medium</code> reasoning effort, fast decoding disabled, and zero web/MCP access.</li>
-  <li><strong>Full wall-clock accounting:</strong> <code>wall_seconds</code> covers end-to-end VLM thinking, perception inference, code execution, and physics stepping.</li>
-</ol>
-
-<h2>3. Open a submission</h2>
-<p>Package your <code>results.jsonl</code> summary, Stage 1 <code>dev_rsi_summary.json</code> SHA-256 manifests, and adapter commit hash, then submit via the GitHub <a href="https://github.com/xwzhang221/RUA-Arena/issues/new?template=leaderboard_submission.yml" target="_blank" rel="noopener">Leaderboard Submission issue template</a>.</p>
+<h2>Useful links</h2>
+<ul>
+  <li><a href="https://github.com/xwzhang221/RUA-Arena/issues/new?template=leaderboard_submission.yml" target="_blank" rel="noopener">Submit a leaderboard entry (GitHub Issue Form)</a></li>
+  <li><a href="#usage/harness-integration">Model &amp; Harness Integration Guide</a></li>
+  <li><a href="https://github.com/xwzhang221/RUA-Arena/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing Guide</a></li>
+  <li><a href="../#leaderboard">RUA-Arena Leaderboard</a></li>
+</ul>
 `
     },
 
@@ -1138,7 +1254,7 @@ mkdir -p "$OPTIX_CACHE_PATH"</code></pre>
       items: [
         { label: "Overview", id: "usage/overview" },
         { label: "Install & Download", id: "usage/install-and-download" },
-        { label: "Harness Integration", id: "usage/harness-integration" },
+        { label: "Model & Harness Integration", id: "usage/harness-integration" },
         { label: "Configurations", id: "usage/configurations" },
         { label: "Quick Evaluation", id: "usage/quick-evaluation" },
         { label: "RUA-Arena Submission", id: "usage/submission" }
