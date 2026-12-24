@@ -143,6 +143,17 @@ def cmd_validate_submission(args: argparse.Namespace) -> int:
     return sub_main(list(args.extra))
 
 
+_FORWARDED_COMMANDS = {
+    "eval": (cmd_eval, "Pass arguments through to rua_arena/harness/run_harness.py"),
+    "score": (cmd_score, "Aggregate and compare evaluation runs via compare_harnesses.py"),
+    "eval-custom": (cmd_eval_custom, "Run any custom BaseHarness adapter with Practice->Freeze->Transfer"),
+    "validate-submission": (
+        cmd_validate_submission,
+        "Audit an evaluation directory against official leaderboard rules",
+    ),
+}
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="rua-arena",
@@ -166,27 +177,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--table", choices=["all", "2", "3", "4", "5"], default="all")
     p_rep.set_defaults(func=cmd_reproduce_tables)
 
-    p_eval = sub.add_parser("eval", help="Pass arguments through to rua_arena/harness/run_harness.py")
-    p_eval.add_argument("extra", nargs=argparse.REMAINDER)
-    p_eval.set_defaults(func=cmd_eval)
-
-    p_score = sub.add_parser("score", help="Aggregate and compare evaluation runs via compare_harnesses.py")
-    p_score.add_argument("extra", nargs=argparse.REMAINDER)
-    p_score.set_defaults(func=cmd_score)
-
-    p_custom = sub.add_parser("eval-custom", help="Run any custom BaseHarness adapter with Practice->Freeze->Transfer")
-    p_custom.add_argument("extra", nargs=argparse.REMAINDER)
-    p_custom.set_defaults(func=cmd_eval_custom)
-
-    p_val = sub.add_parser("validate-submission", help="Audit an evaluation directory against official leaderboard rules")
-    p_val.add_argument("extra", nargs=argparse.REMAINDER)
-    p_val.set_defaults(func=cmd_validate_submission)
+    for name, (handler, description) in _FORWARDED_COMMANDS.items():
+        command = sub.add_parser(name, help=description)
+        command.add_argument("extra", nargs=argparse.REMAINDER)
+        command.set_defaults(func=handler)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
-    args = parser.parse_args(argv)
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in _FORWARDED_COMMANDS:
+        # REMAINDER still lets argparse consume leading options, including --help.
+        args = parser.parse_args(argv[:1])
+        args.extra = argv[1:]
+    else:
+        args = parser.parse_args(argv)
     return int(args.func(args))
 
 

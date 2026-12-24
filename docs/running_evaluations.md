@@ -40,24 +40,17 @@ rua-arena eval \
   --model gpt-6.3-astra \
   --effort medium \
   --suite manifests/public_v5.json \
-  --tasks H03_unfold_basket \
+  --task H03_unfold_basket \
   --ssh-host local \
   --gpu 0 \
   --out ./eval_outputs/astra_zs_smoke
 ```
 
-### Full 30-Task Zero-Shot Evaluation (210 Episodes)
+### Evaluating Additional Tasks
 
-```bash
-rua-arena eval \
-  --harness zero_shot \
-  --model gpt-6.3-astra \
-  --effort medium \
-  --suite manifests/public_v5.json \
-  --ssh-host local \
-  --gpu 0 \
-  --out ./eval_outputs/astra_zs_full
-```
+`rua-arena eval` takes one `--task` per invocation. Choose a task key from
+`rua-arena list-tasks` and use a separate `--out` directory for each task.
+Run `rua-arena eval --help` for subset selection and episode limits.
 
 To evaluate **Gemini 4 Neon** via the sealed Antigravity ACP bridge (`rg-sealed-vlm`, zero MCP, `thought_level=medium`), pass `--model gemini-4-neon-medium` with `RUA_AGY_BIN` pointing to `agy`.
 
@@ -152,14 +145,14 @@ eval_outputs/<run>/<harness>/<task>/
 
 ## 5. Scoring, Comparison & Auditing
 
-Compute complete untimed and time-aware metrics across one or more evaluation runs:
+Compare success rates from one or more JSONL files and audit a run directory:
 
 ```bash
-# Score and compare multiple harnesses under an output root
-rua-arena score ./eval_outputs/my_run
+# Repeat --jsonl NAME=PATH to compare runs in the same table
+rua-arena score --jsonl zero_shot=./eval_outputs/astra_zs_smoke/results.jsonl --out scores.md
 
-# Or inspect individual metrics programmatically via rua_arena/harness/metrics.py
-python rua_arena/harness/metrics.py --help
+# For a smoke test, allow fewer than 210 episodes
+rua-arena validate-submission --allow-partial ./eval_outputs/astra_zs_smoke
 ```
 
 ### Mandatory Post-Run Audit Checklist
